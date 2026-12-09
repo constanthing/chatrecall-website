@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatsRecall: help when it is blocked before it can run</title>
+<style>
+  :root { --accent: #0a6cff; --ink: #1d1d1f; --muted: #5f6368; --card: #fff; --ground: #f2f2f7; --line: #d9d9de; --warn: #8a5300; --warnbg: #fff6e5; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f2f2f7; --muted: #a1a1a6; --card: #1c1c1e; --ground: #000; --line: #38383a; --warn: #ffcc66; --warnbg: #2b2210; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+  main { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 28px; margin: 8px 0 4px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  .card { background: var(--card); border-radius: 14px; padding: 18px; margin: 14px 0; border: 1px solid var(--line); }
+  .note { background: var(--warnbg); color: var(--warn); border-radius: 10px; padding: 10px 12px; }
+  .muted { color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button, .btn { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; text-decoration: none; }
+  button.case { border-radius: 12px; text-align: left; padding: 12px 14px; flex: 1 1 240px; }
+  button.on, button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  ol li { margin: 6px 0; }
+  textarea { width: 100%; min-height: 90px; font: 14px/1.4 ui-monospace, Consolas, monospace; border-radius: 10px; border: 1px solid var(--line); padding: 10px; background: var(--card); color: var(--ink); }
+  #shots img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; }
+  #drop { border: 2px dashed var(--line); border-radius: 12px; padding: 16px; text-align: center; }
+  .hidden { display: none; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 90%; }
+</style>
+</head>
+<body>
+<main>
+<h1>ChatsRecall will not download, install or start?</h1>
+<p>Pick what you see. This page gives you the steps for that case, on Windows or on a Mac, and a way to send us a picture of it.</p>
+<p class="note"><b>This page cannot look at your computer.</b> It cannot tell what blocked ChatsRecall; it only knows what you pick. If you are not sure, take a screenshot (step 3 below) and send it to us, or give it to your own AI assistant with the prompt below.</p>
+
+<div class="card">
+  <h2>1. Your computer</h2>
+  <div class="row" id="os">
+    <button data-os="win">Windows</button>
+    <button data-os="mac">Mac</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>2. What do you see?</h2>
+  <div class="row" id="cases">
+    <button class="case" data-case="download">The download is stuck, or the file ends in <code>.crdownload</code> or is called "Unconfirmed ..."</button>
+    <button class="case" data-case="refused">The browser or email refused the file ("blocked", "virus detected", "not commonly downloaded", "attachment removed")</button>
+    <button class="case" data-case="smartscreen">"Windows protected your PC" or "Apple could not verify ChatsRecall"</button>
+    <button class="case" data-case="antivirus">My antivirus (Comodo, Avast, Norton, Kaspersky, Malwarebytes...) stopped or removed it</button>
+    <button class="case" data-case="org">"Blocked by your organization", "your administrator", "request access" or "managed by your organization"</button>
+    <button class="case" data-case="helper">ChatsRecall is installed and opens, but says a program of its own was blocked or the browser cannot connect</button>
+    <button class="case" data-case="other">Something else, or nothing happens at all</button>
+  </div>
+  <div id="steps" class="hidden" style="margin-top:14px"></div>
+</div>
+
+<div class="card">
+  <h2>3. Show us: paste or attach a screenshot</h2>
+  <p class="muted" id="shothow"></p>
+  <div id="drop">Click here and press <b id="pastekey">Ctrl+V</b> to paste a screenshot, or <label class="btn">choose a picture<input type="file" id="file" accept="image/*" multiple class="hidden"></label></div>
+  <div id="shots"></div>
+  <p class="muted" id="staysnote">The picture stays on this computer. Nothing on this page sends anything by itself.</p>
+  <div id="aibox" class="hidden" style="margin-top:12px">
+    <h2>Have it read now (optional)</h2>
+    <p>If you agree, the screenshot is <b>sent to us (ChatsRecall) and read by an AI</b>, which tells you which case it is. We keep only a cropped picture of the warning itself, or only its words if we cannot crop it cleanly; the rest of the picture is deleted at once. Anything else on your screen (names, other windows) may be seen by the AI while it reads it.</p>
+    <label><input type="checkbox" id="aiok"> I agree to send this screenshot to ChatsRecall to be read by AI</label>
+    <div class="row" style="margin-top:8px"><button class="primary" id="aisend" disabled>Send it to be read</button></div>
+    <p id="airesult" class="muted"></p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4. Send it to us</h2>
+  <p>Write a line about what happened (optional):</p>
+  <textarea id="what" placeholder="For example: I double-clicked the installer and a box said it was blocked."></textarea>
+  <p>Send it to (the address of whoever gave you ChatsRecall, if you have it):</p>
+  <input id="to" type="email" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)" placeholder="name@example.com">
+  <div class="row" style="margin-top:10px">
+    <button class="primary" id="email">Open an email with this filled in</button>
+    <button id="copy">Copy the description</button>
+    <button id="save">Save the screenshot(s) as files</button>
+  </div>
+  <p class="muted">An email link cannot carry a picture. After the email opens, paste the screenshot into it (Ctrl+V or Command-V), or attach the saved file.</p>
+</div>
+
+<div class="card">
+  <h2>Or ask your own AI assistant</h2>
+  <p>Copy this prompt, paste it into your assistant (ChatGPT, Claude, Gemini, Copilot...), then paste your screenshot after it.</p>
+  <textarea id="prompt" readonly></textarea>
+  <div class="row" style="margin-top:8px"><button id="copyprompt">Copy the prompt</button></div>
+</div>
+
+<div class="card">
+  <h2>Asking your IT department</h2>
+  <p>If your computer is managed by an employer or school, do not try to get around its rules. Send this to IT instead:</p>
+  <textarea id="itreq" readonly></textarea>
+  <div class="row" style="margin-top:8px"><button id="copyit">Copy the request</button></div>
+</div>
+</main>
+
+<script>
+(function () {
+  var os = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win';
+  var chosen = '';
+  var shots = [];
+
+  var STEPS = {
+    download: {
+      win: [
+        'Open the browser\'s list of downloads: press <b>Ctrl+J</b>.',
+        'If the ChatsRecall line says "Unconfirmed", "not commonly downloaded" or has a <b>Keep</b> button, click the three dots or arrow next to it and choose <b>Keep</b>, then <b>Keep anyway</b>. This is the browser asking because ChatsRecall is new; it does not mean the file is harmful.',
+        'If the download stopped part-way (the file still ends in <code>.crdownload</code>), delete it and download ChatsRecall again. Do not rename the unfinished file: it is incomplete.',
+        'If it stops again at the same place, a web filter or security program is stopping it: see "My antivirus" or "Blocked by your organization" above, or ask for the installer on a USB stick or through your company\'s own file share.',
+        'If ChatsRecall\'s Connection Check is on your computer, run it: it finds unfinished ChatsRecall downloads even under another name, and makes a finished copy when the file turns out to be complete and correctly signed.'
+      ],
+      mac: [
+        'Open the browser\'s downloads list (in Safari, the arrow at the top right; in Chrome, <b>Command-Shift-J</b>).',
+        'If the download ends in <code>.download</code> or <code>.crdownload</code>, it never finished. Delete it and download ChatsRecall again.',
+        'If the browser asks whether to keep the file, choose <b>Keep</b>.',
+        'If it stops again at the same place, a web filter or security program is stopping it: ask whoever gave you ChatsRecall for another copy (a USB stick, or your company\'s own file share).'
+      ]
+    },
+    refused: {
+      win: [
+        '<b>Email:</b> most mail systems refuse to carry programs (<code>.exe</code> files), and some remove them quietly. That is normal; ask for a download link or a USB stick instead.',
+        '<b>Browser:</b> press <b>Ctrl+J</b>. If the line for ChatsRecall offers <b>Keep</b> or "Report this file as safe", choose <b>Keep</b>, then <b>Keep anyway</b>.',
+        'If the browser says "blocked by your organization" or there is no Keep choice at all, your employer has turned off program downloads: see "Blocked by your organization".',
+        'Do not use a file-sharing trick to get around a company block. Ask IT instead; the request below has everything they need.'
+      ],
+      mac: [
+        '<b>Email:</b> many mail systems refuse to carry programs or disk images. Ask for a download link or a USB stick instead.',
+        '<b>Browser:</b> open the downloads list and choose <b>Keep</b> if it asks.',
+        'If it says your organization blocked it, see "Blocked by your organization".'
+      ]
+    },
+    smartscreen: {
+      win: [
+        'On your <b>own</b> computer: in the blue "Windows protected your PC" box, click <b>More info</b>, check that the publisher shown is the one in the request to IT below, then click <b>Run anyway</b>. Windows shows this for programs it has not seen often yet.',
+        'If there is no <b>Run anyway</b> button, your organization has turned that choice off. Do not look for a way around it: send IT the request below.',
+        'If you see "This app has been blocked for your protection" or "Your administrator has blocked this app", that is a company rule: see "Blocked by your organization".'
+      ],
+      mac: [
+        'On your <b>own</b> Mac: open <b>Finder</b> &gt; <b>Applications</b>, hold <b>Control</b>, click <b>ChatsRecall</b>, choose <b>Open</b>, then <b>Open</b> again. macOS asks once.',
+        'Or open <b>System Settings</b> &gt; <b>Privacy &amp; Security</b>, scroll down to the line about ChatsRecall and click <b>Open Anyway</b>.',
+        'If ChatsRecall is still inside the disk image window or in Downloads, drag it into <b>Applications</b> first and open it from there. Run from the disk image, its browser connection cannot work.',
+        'If the Mac is managed by your employer or school and there is no Open Anyway, ask IT with the request below.'
+      ]
+    },
+    antivirus: {
+      win: [
+        'Open your antivirus and look at its <b>quarantine</b>, <b>history</b> or <b>blocked items</b> list for ChatsRecall. Take a screenshot of the line.',
+        'On your <b>own</b> computer, if you trust where ChatsRecall came from, you can restore it from quarantine and mark it as allowed. In Comodo this is often a box that says the program was run "in containment" or "limited": choose to run it unlimited / trust it.',
+        'On a computer your <b>employer</b> manages, do not change the antivirus yourself: send IT the request below.',
+        'Then run the ChatsRecall installer again, or open ChatsRecall.'
+      ],
+      mac: [
+        'Open your security program and look for ChatsRecall in its blocked or quarantined items. Take a screenshot.',
+        'On your own Mac, allow ChatsRecall there if you trust where it came from. On a managed Mac, ask IT with the request below.'
+      ]
+    },
+    org: {
+      win: [
+        'This is a rule your employer or school set on purpose. <b>Do not try to get around it.</b>',
+        'Copy the request to IT below and send it to your IT department or help desk, with your screenshot.',
+        'Some messages have a <b>Request access</b> or <b>Ask for approval</b> button: using it is fine, it sends the same request.'
+      ],
+      mac: [
+        'Your Mac is managed by an organization, and it set this rule on purpose. <b>Do not try to get around it.</b>',
+        'Copy the request to IT below and send it with your screenshot. If your company has a Self Service app, ChatsRecall may be requestable there.'
+      ]
+    },
+    helper: {
+      win: [
+        'In ChatsRecall, open the source that failed and click <b>Troubleshoot</b>. It names the program that was blocked and what to tell IT.',
+        'If ChatsRecall itself will not open, run <b>ChatsRecall Connection Check</b> (double-click it). It writes a report to your Desktop that you can send us.',
+        'If a security program stopped one of ChatsRecall\'s own programs, see "My antivirus" or "Blocked by your organization".'
+      ],
+      mac: [
+        'In ChatsRecall, open the source that failed and click <b>Troubleshoot</b>.',
+        'If ChatsRecall will not open, double-click <b>ChatsRecall Connection Check.command</b> (the first time: Control-click it, choose Open). It saves a report on your Desktop.',
+        'Make sure ChatsRecall is in <b>Applications</b> and opened from there, then quit your browser fully (Command-Q) and open it again.'
+      ]
+    },
+    other: {
+      win: [
+        'Take a screenshot of whatever you see (<b>Windows+Shift+S</b>), even if it is only an empty screen.',
+        'Paste it in step 3, and send it to us from step 4, or ask your own AI assistant with the prompt below.'
+      ],
+      mac: [
+        'Take a screenshot (<b>Command-Shift-4</b>, then drag) of whatever you see.',
+        'Paste it in step 3, and send it to us from step 4, or ask your own AI assistant with the prompt below.'
+      ]
+    }
+  };
+  var CASE_NAMES = {
+    download: 'the download is stuck or unfinished', refused: 'the browser or email refused the file',
+    smartscreen: 'Windows or macOS warned about an unrecognised app', antivirus: 'antivirus stopped or removed it',
+    org: 'blocked by my organization', helper: 'installed, but one of its own programs is blocked', other: 'something else'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function osName() { return os === 'mac' ? 'Mac' : 'Windows'; }
+
+  function render() {
+    Array.prototype.forEach.call(document.querySelectorAll('#os button'), function (b) { b.classList.toggle('on', b.dataset.os === os); });
+    Array.prototype.forEach.call(document.querySelectorAll('#cases button'), function (b) { b.classList.toggle('on', b.dataset.case === chosen); });
+    $('pastekey').textContent = os === 'mac' ? 'Command-V' : 'Ctrl+V';
+    $('shothow').innerHTML = os === 'mac'
+      ? 'Take a screenshot with <b>Command-Shift-4</b> and drag over the message (add <b>Control</b> to copy it straight to the clipboard).'
+      : 'Take a screenshot with <b>Windows+Shift+S</b> and drag over the message; it goes to the clipboard.';
+    var s = $('steps');
+    if (!chosen) { s.classList.add('hidden'); } else {
+      s.classList.remove('hidden');
+      s.innerHTML = '<h2>Steps on ' + osName() + '</h2><ol><li>' + STEPS[chosen][os].join('</li><li>') + '</li></ol>';
+    }
+    $('prompt').value = promptText();
+    $('itreq').value = itText();
+  }
+
+  function description() {
+    return 'ChatsRecall would not download, install or start.\n' +
+      'Computer: ' + osName() + ' (' + navigator.userAgent + ')\n' +
+      'What I see: ' + (chosen ? CASE_NAMES[chosen] : 'not chosen') + '\n' +
+      ($('what').value.trim() ? 'In my words: ' + $('what').value.trim() + '\n' : '') +
+      (shots.length ? 'I have ' + shots.length + ' screenshot(s); I will paste or attach them.\n' : '');
+  }
+  function promptText() {
+    return 'I am trying to install and start a desktop app called ChatsRecall on my ' + osName() + ' computer, and something stopped it. ' +
+      'I will paste a screenshot of what I see after this message. Please tell me, in plain words: ' +
+      '1) which of these it is: the download did not finish, the browser or email refused the file, a "Windows protected your PC" or "Apple could not verify" warning, my antivirus stopped it, or my employer or school blocked it; ' +
+      '2) the exact steps for my case. ' +
+      'Rules: never tell me to turn off security software or to get around a rule my employer or school set. If it is a company rule, help me write a short request to my IT department instead. ' +
+      (chosen ? 'I think it is: ' + CASE_NAMES[chosen] + '.' : '');
+  }
+  function itText() {
+    var files = os === 'mac'
+      ? 'ChatsRecall.app, with its helper programs inside it (Contents/MacOS/chatsrecall-native-host and chatsrecall-mcp)'
+      : 'the ChatsRecall installer (ChatsRecall_..._x64-setup.exe) and three programs it installs: chatsrecall-tauri.exe (the app), chatsrecall-native-host.exe (the helper Chrome or Edge starts to talk to the app) and chatsrecall-mcp.exe (an optional connection for AI assistants)';
+    return 'Hello, I would like to use ChatsRecall, a desktop app that keeps a searchable copy of my own AI conversations on this computer. ' +
+      'It was blocked on my ' + osName() + ' computer (' + (chosen ? CASE_NAMES[chosen] : 'see the screenshot') + '). ' +
+      'Could you allow it, or tell me how to request it? The files are ' + files + '. ' +
+      'They are signed by the publisher; the signature details are in each file\'s properties. ' +
+      'It also uses the "ChatsRecall Browser Connector" extension from the Chrome Web Store, which talks to the app through a native messaging host named com.chatsrecall.desktop. ' +
+      'Thank you.';
+  }
+
+  function copy(text, btn) {
+    function done() { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); }
+  }
+
+  function addImage(blob) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      shots.push({ data: reader.result, type: blob.type || 'image/png' });
+      var img = document.createElement('img'); img.src = reader.result; img.alt = 'your screenshot'; $('shots').appendChild(img); if (typeof aiReady === 'function') aiReady();
+      render();
+    };
+    reader.readAsDataURL(blob);
+  }
+
+  document.addEventListener('paste', function (e) {
+    var items = (e.clipboardData && e.clipboardData.items) || [];
+    for (var i = 0; i < items.length; i++) { if (items[i].type.indexOf('image') === 0) { addImage(items[i].getAsFile()); e.preventDefault(); } }
+  });
+  $('file').addEventListener('change', function (e) { Array.prototype.forEach.call(e.target.files, addImage); });
+  $('drop').addEventListener('dragover', function (e) { e.preventDefault(); });
+  $('drop').addEventListener('drop', function (e) { e.preventDefault(); Array.prototype.forEach.call(e.dataTransfer.files, function (f) { if (f.type.indexOf('image') === 0) addImage(f); }); });
+  $('os').addEventListener('click', function (e) { if (e.target.dataset.os) { os = e.target.dataset.os; render(); } });
+  $('cases').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { chosen = b.dataset.case; render(); } });
+  $('what').addEventListener('input', render);
+  $('email').addEventListener('click', function () {
+    var to = $('to').value.trim();
+    location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent('ChatsRecall is blocked on my computer') + '&body=' + encodeURIComponent(description() + '\n(Screenshot pasted or attached below.)\n');
+  });
+  $('copy').addEventListener('click', function () { copy(description(), this); });
+  $('copyprompt').addEventListener('click', function () { copy($('prompt').value, this); });
+  $('copyit').addEventListener('click', function () { copy($('itreq').value, this); });
+  $('save').addEventListener('click', function () {
+    shots.forEach(function (s, i) { var a = document.createElement('a'); a.href = s.data; a.download = 'ChatsRecall-screenshot-' + (i + 1) + '.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a); });
+  });
+
+  // Optional screenshot reading. Off unless an address is set here or given as
+  // ?ai=<https address>. Nothing is sent without the tick and the click.
+  var AI_URL = '';
+  var aiParam = new URLSearchParams(location.search).get('ai');
+  if (aiParam && /^(https:\/\/[A-Za-z0-9.\-]+(:\d+)?|http:\/\/127\.0\.0\.1:\d+)\/v1\/screenshot$/.test(aiParam)) { AI_URL = aiParam; }
+  if (AI_URL) {
+    $('aibox').classList.remove('hidden');
+    $('staysnote').textContent = 'The picture stays on this computer unless you choose "Send it to be read" below.';
+  }
+  function aiReady() { $('aisend').disabled = !($('aiok').checked && shots.length); }
+  $('aiok').addEventListener('change', aiReady);
+  $('aisend').addEventListener('click', function () {
+    if (!$('aiok').checked || !shots.length) return;
+    var btn = this; btn.disabled = true; $('airesult').textContent = 'Reading it...';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 90000);
+    fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ image: shots[shots.length - 1].data, consent: true, os: os, case: chosen || null }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        clearTimeout(timer);
+        if (!res.ok || !STEPS[res.j.case]) { throw new Error(res.j && res.j.error ? res.j.error : 'no answer'); }
+        chosen = res.j.case; render();
+        var out = 'It looks like: ' + CASE_NAMES[chosen] + '.';
+        if (res.j.notice_text) out += '\nThe notice says: "' + res.j.notice_text + '"';
+        if (res.j.explanation) out += '\n' + res.j.explanation;
+        if (res.j.company_rule) out += '\nThis looks like a rule your organization set: please ask IT (the request is at the bottom of this page).';
+        out += '\nThe steps for this case are shown above. We kept ' + (res.j.kept || 'only the text') + '.';
+        $('airesult').textContent = out; $('airesult').style.whiteSpace = 'pre-line';
+        $('steps').scrollIntoView({ behavior: 'smooth' });
+      })
+      .catch(function (e) {
+        clearTimeout(timer);
+        $('airesult').textContent = 'We could not have it read right now (' + String(e.message || e).slice(0, 120) + '). Please send it by email in step 4 instead.';
+      })
+      .then(function () { aiReady(); });
+  });
+
+  // The app and installer open this page with ?case=helper (and the program name)
+  // when one of ChatsRecall's own programs would not start.
+  var q = new URLSearchParams(location.search);
+  if (STEPS[q.get('case')]) { chosen = q.get('case'); }
+  if (q.get('os') === 'mac' || q.get('os') === 'win') { os = q.get('os'); }
+  if (q.get('to')) { $('to').value = q.get('to'); }
+  if (q.get('blocked')) { $('what').value = 'ChatsRecall said this program of its own could not start: ' + q.get('blocked').slice(0, 200); }
+  render();
+})();
+</script>
+</body>
+</html>
