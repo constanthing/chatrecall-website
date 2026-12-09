@@ -64,7 +64,7 @@
   <div id="aibox" class="hidden" style="margin-top:12px">
     <h2>Have it read now (optional)</h2>
     <p>If you agree, the screenshot is <b>sent to us (ChatsRecall) and read by an AI</b>, which tells you which case it is. We keep only a cropped picture of the warning itself, or only its words if we cannot crop it cleanly; the rest of the picture is deleted at once. Anything else on your screen (names, other windows) may be seen by the AI while it reads it.</p>
-    <label><input type="checkbox" id="aiok"> I agree to send this screenshot to ChatsRecall to be read by AI</label>
+    <label><input type="checkbox" id="aiok"> I agree to send this screenshot to ChatsRecall (to <b id="aihost"></b>) to be read by AI</label>
     <div class="row" style="margin-top:8px"><button class="primary" id="aisend" disabled>Send it to be read</button></div>
     <p id="airesult" class="muted"></p>
   </div>
@@ -100,6 +100,20 @@
 </main>
 
 <script>
+// BEGIN allowlists (tests/first-run-help.test.mjs reads this block)
+// The only addresses screenshots may go to: exact matches, nothing else. Add the
+// public address here when the reading service is opened to the internet.
+var AI_ALLOWED = ['http://127.0.0.1:8847/v1/screenshot'];
+// The only addresses a link may fill in as the email recipient (the person can
+// still type any address themselves). Empty until a support address exists.
+var TO_ALLOWED = [];
+function allowedAi(u) { return (typeof u === 'string' && AI_ALLOWED.indexOf(u) >= 0) ? u : ''; }
+function allowedTo(a) {
+  if (typeof a !== 'string') return '';
+  var x = a.trim().toLowerCase();
+  return TO_ALLOWED.indexOf(x) >= 0 ? x : '';
+}
+// END allowlists
 (function () {
   var os = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win';
   var chosen = '';
@@ -282,12 +296,12 @@
     shots.forEach(function (s, i) { var a = document.createElement('a'); a.href = s.data; a.download = 'ChatsRecall-screenshot-' + (i + 1) + '.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a); });
   });
 
-  // Optional screenshot reading. Off unless an address is set here or given as
-  // ?ai=<https address>. Nothing is sent without the tick and the click.
-  var AI_URL = '';
-  var aiParam = new URLSearchParams(location.search).get('ai');
-  if (aiParam && /^(https:\/\/[A-Za-z0-9.\-]+(:\d+)?|http:\/\/127\.0\.0\.1:\d+)\/v1\/screenshot$/.test(aiParam)) { AI_URL = aiParam; }
+  // Optional screenshot reading. Off unless ?ai= names one of the exact
+  // addresses below (a link can never send pictures anywhere else). Nothing is
+  // sent without the tick and the click.
+  var AI_URL = allowedAi(new URLSearchParams(location.search).get('ai'));
   if (AI_URL) {
+    $('aihost').textContent = new URL(AI_URL).host;
     $('aibox').classList.remove('hidden');
     $('staysnote').textContent = 'The picture stays on this computer unless you choose "Send it to be read" below.';
   }
@@ -325,7 +339,7 @@
   var q = new URLSearchParams(location.search);
   if (STEPS[q.get('case')]) { chosen = q.get('case'); }
   if (q.get('os') === 'mac' || q.get('os') === 'win') { os = q.get('os'); }
-  if (q.get('to')) { $('to').value = q.get('to'); }
+  if (allowedTo(q.get('to'))) { $('to').value = allowedTo(q.get('to')); }
   if (q.get('blocked')) { $('what').value = 'ChatsRecall said this program of its own could not start: ' + q.get('blocked').slice(0, 200); }
   render();
 })();
