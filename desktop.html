@@ -69,7 +69,7 @@
                     <h2 class="dl-row-title">Mac <span id="mac-version" class="dl-version" hidden></span></h2>
                     <span class="dl-row-meta">Apple-chip and Intel Macs · .dmg</span>
                 </div>
-                <a id="mac-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.111/ChatsRecall_0.1.111_universal.dmg" class="btn" aria-label="Download for Mac">Download</a>
+                <a id="mac-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.112/ChatsRecall_0.1.112_universal.dmg" class="btn" aria-label="Download for Mac">Download</a>
             </section>
             <section class="dl-row" id="windows-download" data-os="windows" aria-label="Download ChatsRecall for Windows">
                 <svg class="dl-os" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
@@ -77,7 +77,7 @@
                     <h2 class="dl-row-title">Windows <span id="windows-version" class="dl-version" hidden></span></h2>
                     <span class="dl-row-meta">64-bit PCs · installer</span>
                 </div>
-                <a id="windows-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.111/ChatsRecall_0.1.111_x64-setup.exe" class="btn secondary" aria-label="Download for Windows">Download</a>
+                <a id="windows-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.112/ChatsRecall_0.1.112_x64-setup.exe" class="btn secondary" aria-label="Download for Windows">Download</a>
             </section>
         </div>
         <!-- The version line names the newest release card below (the release
@@ -109,6 +109,74 @@
         <section class="block releases" id="release-notes" aria-label="Release notes">
             <h2 class="label">Release history</h2>
             <div class="updates-list">
+
+            <!-- Version 0.1.112 -->
+            <article class="update-card" data-version="0.1.112">
+                <div class="update-meta">
+                    <span class="update-version">0.1.112</span>
+                    <span class="update-date">December 14, 2026</span>
+                </div>
+                <div class="update-body">
+                    <p class="update-intro">A bigger update: a new safety net for removed conversations, and a round of fixes.</p>
+                    <ul class="update-highlights">
+                        <li class="update-highlight">
+                            <svg class="update-highlight-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.25 3.75L17 8l-3.75 1.25L12 13l-1.25-3.75L7 8l3.75-1.25L12 3Z"/><path d="m18.5 14 .75 2.25L21.5 17l-2.25.75L18.5 20l-.75-2.25L15.5 17l2.25-.75L18.5 14Z"/><path d="m5 12 .75 2.25L8 15l-2.25.75L5 18l-.75-2.25L2 15l2.25-.75L5 12Z"/></svg>
+                            <div class="update-highlight-text">
+                                <p class="update-highlight-title">Removed conversations wait 30 days in a Trash</p>
+                                <p class="update-highlight-body">Whatever removes a conversation, it goes to a Trash in Settings and can be restored exactly as it was for 30 days.</p>
+                            </div>
+                        </li>
+                        <li class="update-highlight">
+                            <svg class="update-highlight-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+                            <div class="update-highlight-text">
+                                <p class="update-highlight-title">Search results show much sooner</p>
+                                <p class="update-highlight-body">The list appears before the slower checks finish, up to 20 times faster, and repeated automated runs of one prompt fold into one card.</p>
+                            </div>
+                        </li>
+                        <li class="update-highlight">
+                            <svg class="update-highlight-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 7.1A6.8 6.8 0 0 0 6 8.5"/><path d="M6.2 4.7V8.5H10"/><path d="M6.4 16.9A6.8 6.8 0 0 0 18 15.5"/><path d="M17.8 19.3v-3.8H14"/></svg>
+                            <div class="update-highlight-text">
+                                <p class="update-highlight-title">&quot;Signed out&quot; only when it is true</p>
+                                <p class="update-highlight-body">A source is called signed out only when the browser that holds its sign-in says so, and a site that hits its rate limit is shown as paused, not failed.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="update-section">
+                        <h3 class="update-section-title added">
+                            <i class="bi bi-plus-circle"></i>
+                            Added
+                        </h3>
+                        <ul class="update-list">
+                            <li>A Trash in Settings &gt; Sources in detail: each removed conversation with why it is there and when it goes for good, Restore, and Empty Trash.</li>
+                        </ul>
+                    </div>
+                    <div class="update-section">
+                        <h3 class="update-section-title improved">
+                            <i class="bi bi-arrow-up-circle"></i>
+                            Improved
+                        </h3>
+                        <ul class="update-list">
+                            <li>The Sync page shows its history at once, and the window no longer stalls during a sync.</li>
+                            <li>After start-up, the first sync waits for your browsers to reconnect, and a browser that connects during a sync joins it.</li>
+                            <li>The Troubleshoot window closes with its X, Escape or a click outside, and its buttons stay on screen. Email to ChatsRecall opens a new email in your email program with the report and a picture attached.</li>
+                            <li>A prompt sent in Gemini or Google AI Mode moves that conversation to the top of the list.</li>
+                        </ul>
+                    </div>
+                    <div class="update-section">
+                        <h3 class="update-section-title fixed">
+                            <i class="bi bi-check-circle"></i>
+                            Fixed
+                        </h3>
+                        <ul class="update-list">
+                            <li>Gemini could save a prompt under the wrong conversation.</li>
+                            <li>The sidebar rows now add up to All Sources: Manual Import, Copilot and hidden sources sit under Other, and the Usage chart counts every source.</li>
+                            <li>A rename waiting to reach a source could stay pending forever after an unrelated error, or be undone by a browser signed in to a different account.</li>
+                            <li>On a Mac, the support report no longer mentions Windows folders or proxy settings.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
 
             <!-- Version 0.1.111 -->
             <article class="update-card" data-version="0.1.111">
