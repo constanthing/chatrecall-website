@@ -55,7 +55,7 @@
         <!-- Privacy Header -->
         <header class="privacy-header">
             <h1 class="privacy-title">Privacy Policy</h1>
-            <p class="privacy-subtitle">Last updated November 23, 2026</p>
+            <p class="privacy-subtitle">Last updated December 14, 2026</p>
         </header>
 
         <!-- Privacy Content -->
@@ -161,7 +161,7 @@
                 <ul class="privacy-list">
                     <li><strong>Session cards</strong> are on by default once a key is connected. After each sync, the app sends a digest of each changed conversation (its text, up to about 16,000 characters) to Anthropic, or to OpenAI when only an OpenAI key is connected, and gets back a few lines saying what came of it. It runs in the background, newest conversations first, at most 50 conversations in any 24 hours by default. You can lower the limit or switch it off in Settings</li>
                     <li><strong>Asking your archive a question</strong> sends the question and a bounded set of relevant excerpts to OpenAI, or to Google Gemini when that is the key it runs on. It requires a consent checkbox in the panel, one for each AI. The full archive is never sent, and neither are file contents. On Google's free tier, Google may use what it receives to improve its products</li>
-                    <li><strong>Indexing notable moments</strong> sends conversation text to OpenAI. The page states the cost before anything runs, and indexes a limited batch at a time</li>
+                    <li><strong>Indexing notable moments</strong> sends conversation text to OpenAI, to Anthropic, or to Google Gemini (directly with your own key, or through the courtesy AI below), depending on which is connected. The page states the cost before anything runs, and indexes a limited batch at a time</li>
                     <li><strong>Summarizing a conversation to continue it elsewhere</strong> sends that conversation's text to OpenAI, or to Anthropic when only an Anthropic key is connected. It runs only when you choose the summary option</li>
                     <li><strong>Suggesting extra wordings for a term</strong> is one clearly marked button that sends the term to OpenAI. It is never required</li>
                     <li><strong>Indexing the terms and named things your conversations mention</strong> involves no model and no network at all. It is entirely local</li>
@@ -171,11 +171,17 @@
                 <h3 class="privacy-subheading">The Courtesy AI</h3>
                 <p>So you can try asking your archive before you have an AI account, a new install with no AI key of its own signs up with our courtesy AI service, <code>chatsrecall-courtesy-ai.chatsrecall.workers.dev</code>, when it starts. The sign-up sends the app's name, its version, and your operating system, and the app gets back a token for this computer. The app also checks this computer's daily limit and end date there, at start-up and when the day's use runs out.</p>
                 <p>For up to 90 days, when you ask your archive a question after ticking its box, the question and excerpts go to this service, which passes them on to Google Gemini. It never keeps what you asked. It keeps the app's name, version and operating system from the sign-up and how much was used, and for two days a scrambled form of your network address, so no one can take all of a day's sign-ups. Session cards use it only if you turn that on in Settings. An install set up for you with a kit may instead come with a Google Gemini key, used the same way. Once your own key works, the courtesy AI is no longer used.</p>
+                <h3 class="privacy-subheading">One-Time Search Model Download</h3>
+                <p>The first time the app starts its meaning-based search, it downloads a small search model, about 30 MB, from <code>huggingface.co</code>. Nothing from your archive is sent: it is an ordinary file download, checked against a fixed fingerprint before it is used, and the model then runs on your computer. Until it arrives, search uses keywords only.</p>
+
+                <h3 class="privacy-subheading">Use On My Phone</h3>
+                <p>"Use on my phone" is optional and off until you press Turn on in Settings. When it is on, the app keeps an outgoing connection open to a relay server, so a phone, or Claude on the web, can reach your archive without your computer opening a port. Requests from the phone are answered by the app's local interface, and the answers travel back through the relay. Those answers can contain search results, conversation text and answers to questions, up to 8 MB each. The phone's access is limited to a fixed list of read-only tools plus asking your archive a question, which you can switch off there. Turning it off, or removing a phone, ends that access.</p>
+
                 <h3 class="privacy-subheading">Your Email Address, If You Entered It</h3>
                 <p>If you fill in the optional email step, the app posts it to our contact database, hosted on Supabase, so we can reach you about updates, fixes, or a reply to your feedback. Sent with it: your operating system and the app version. No identifier is attached, because the app has no analytics ID. It is sent once, and the step never asks again.</p>
 
                 <h3 class="privacy-subheading">Update Checks</h3>
-                <p>The app checks <code>chatsrecall.com</code> for a new version and, when one exists, fetches the release notes. These are ordinary web requests, so our host sees the request and the IP address it came from, as with any website visit. No conversation data or identifier is included. Installers are cryptographically signed, and the app verifies the signature before installing.</p>
+                <p>The app checks <code>chatsrecall.com</code> for a new version automatically, when it starts and then every 30 minutes while it is open, and, when one exists, fetches the release notes. These are ordinary web requests, so our host sees the request and the IP address it came from, as with any website visit. No conversation data or identifier is included. Installers are cryptographically signed, and the app verifies the signature before installing.</p>
 
                 <h3 class="privacy-subheading">Services You Connect Yourself</h3>
                 <p>If you connect a meeting tool, the app calls that tool's API with the credentials you provided, to fetch your own meetings. If you use a feature that opens a source site, the request goes to that site as it normally would from your browser.</p>
@@ -195,11 +201,11 @@
             <!-- Local API -->
             <section class="privacy-section">
                 <h2 class="privacy-heading">The Local Interface For Your Own Tools</h2>
-                <p>The app can expose a read-only interface so tools you run on the same computer, such as an AI agent or a script, can search your archive. It is off until you create an access token in the app.</p>
+                <p>The app runs an interface so tools you run on the same computer, such as an AI agent or a script, can search your archive. It listens on this computer only, and refuses every request until you create an access token in the app.</p>
                 <ul class="privacy-list">
                     <li>It listens on your own machine only (<code>127.0.0.1</code>) and is never reachable from the network</li>
                     <li>Every client needs a token you create. Tokens carry narrowly defined scopes, can be limited to certain sources or accounts, can expire, are rate limited, and can be revoked at any time</li>
-                    <li>Everything it offers is read-only. Nothing can write, delete, or start a sync through it</li>
+                    <li>A token with only the search and read scopes can only read. If you grant a token a write or sync scope, a tool using it can also organize your local projects, change sync settings, add a transcript or notes to your archive, and start or cancel a sync. Each of those scopes is separate and is never granted unless you choose it</li>
                     <li>Asking a question through it needs its own separate scope, because that is the one operation that sends excerpts to a model provider and spends your key</li>
                     <li>An append-only log records that each request happened, deliberately without message content or the text of queries. Questions appear only as a short hash</li>
                     <li>Conversation text handed to an agent is labeled as untrusted data rather than instructions</li>
