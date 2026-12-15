@@ -1,8 +1,13 @@
 {
   "releases": [
     {
+      "version": "0.1.114",
+      "pub_date": "2026-12-15T07:28:39.322Z",
+      "notes": "A small release, and the first that sends anonymous crash reports.\n\n## Highlights\n\n- :sparkles: **Anonymous crash and usage reports, which you can turn off** A card tells you they are on and shows exactly what is sent: crash locations and counts, never your chats, searches or account names. Turn them off on the card or in Settings > Help & support.\n\n> sync messages, Troubleshoot\n\n## Added\n\n- Anonymous crash and usage reports, sent only after you press OK on the card that announces them. See what is sent, or turn them off, in Settings > Help & support > Crash and usage reports.\n\n## Improved\n\n- When one browser syncs a source and another cannot, the Sync page now says \"Synced through\" the browser that worked before the other browsers' notes.\n- Troubleshoot, opened from one browser's line, explains that browser's problem instead of only saying the source synced.\n- A browser whose company policy keeps extensions off a site now says so, instead of \"the browser did not answer\"."
+    },
+    {
       "version": "0.1.113",
-      "pub_date": "2026-12-15T04:58:48.836Z",
+      "pub_date": "2026-12-14T21:19:33-08:00",
       "notes": "A small release: one fix to how you reach support.\n\n## Improved\n\n- Email report in Settings now starts an email already addressed to support@chatsrecall.com, so you no longer have to look the address up. If whoever set up ChatsRecall for you named their own address, it goes there instead."
     },
     {

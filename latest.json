@@ -1,22 +1,22 @@
 {
-  "version": "0.1.113",
-  "notes": "A small release: one fix to how you reach support.\n\n## Improved\n\n- Email report in Settings now starts an email already addressed to support@chatsrecall.com, so you no longer have to look the address up. If whoever set up ChatsRecall for you named their own address, it goes there instead.\n",
-  "pub_date": "2026-12-15T05:19:16.507Z",
+  "version": "0.1.114",
+  "notes": "A small release, and the first that sends anonymous crash reports.\n\n## Highlights\n\n- :sparkles: **Anonymous crash and usage reports, which you can turn off** A card tells you they are on and shows exactly what is sent: crash locations and counts, never your chats, searches or account names. Turn them off on the card or in Settings > Help & support.\n\n> sync messages, Troubleshoot\n\n## Added\n\n- Anonymous crash and usage reports, sent only after you press OK on the card that announces them. See what is sent, or turn them off, in Settings > Help & support > Crash and usage reports.\n\n## Improved\n\n- When one browser syncs a source and another cannot, the Sync page now says \"Synced through\" the browser that worked before the other browsers' notes.\n- Troubleshoot, opened from one browser's line, explains that browser's problem instead of only saying the source synced.\n- A browser whose company policy keeps extensions off a site now says so, instead of \"the browser did not answer\".\n",
+  "pub_date": "2026-12-15T07:46:37.919Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://chatsrecall.com/releases/0.1.113/ChatsRecall_0.1.113_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjVNbGVYclJMUnNMVXhrR1pyYjVDejZJdmRiYWdMbjV2RlhMUDJzR1dyN0lLNzhnYW8xbWw2SDFLQmxOaWlUcU05NjJlM1d5M1lqR2hWcTJubGFkWUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzExODg1CWZpbGU6Q2hhdHNSZWNhbGxfMC4xLjExM194NjQtc2V0dXAuZXhlCksvNndXcGpONksxb2dHWTJFWWJlUi9pcmYyU1FwK1YzbnZLdU90cVVzOS9KWGwzQjh4R0RpVEpPOVhla2Jndm9rcDA1WkJhQ095VW5ySVdkcmp0V0F3PT0K",
-      "published_at": "2026-12-15T05:19:16.507Z"
+      "url": "https://chatsrecall.com/releases/0.1.114/ChatsRecall_0.1.114_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjlFa2I5WUFSQkVYU1I2QXlIb285SmxtMlk5STFGMEEvN25nbDkwMWk4c2tDU1BRS1RhWDFtU3VwLy8xdUZpKzVFS3luajNQbk9ZbkliNjdBS0x0SEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzIwNjMzCWZpbGU6Q2hhdHNSZWNhbGxfMC4xLjExNF94NjQtc2V0dXAuZXhlCllDWmlPRVBXQ1h1VHVPRlJ1Y2tBN3ZzaHJpeFFKWHNSdGZCMjRNekhQQTlMaDJlZHBVN29uRmNwOVpRUHNhYjgvOHhpa0kzeDBmbURxcS9DdVozbUJnPT0K",
+      "published_at": "2026-12-15T07:46:37.919Z"
     },
     "darwin-aarch64": {
-      "url": "https://chatsrecall.com/releases/0.1.113/ChatsRecall.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjBETG9IeTNRU01hK0NrblByem00d3VlUWZnbFBXQU0wUUdGRFlnOW1PZjVwZXBNTjRYUHFOQ1NDRE41d3BpNUZ3Rm9pd3pST1lncUgxc0hsQlNQa3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzExOTU2CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpNVXZuQnNWRitaMmVWOG1ydkZYWnAyUlBidE9PM2w3TEFUUUE5YUw3NmdMMjRtelRGZUh4NmExazVXYUZJOFcrT0EwUE1DeEFDOHIwdVRPSFJXU0RDUT09Cg==",
-      "published_at": "2026-12-15T05:19:16.507Z"
+      "url": "https://chatsrecall.com/releases/0.1.114/ChatsRecall.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjlkMXhvRUJYa2pLNk93YkdqY0poRXcwU3dDZ2puYVA4SFBUS2V6STQ0WjU0eTkyVTR0UmpCbWtNZVRHT3Y0YlNscC9mSndYVGJuM2EvN3NYWGJMNEE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzIwNzk3CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpHazhmb3JKQ3RGOGlaU3IveEZLTlFDZFRWeWlsSitma3BiZ053Tk1sNTA0L0ZZKzlEb1FMaTBLZWRUOWY4QVcreUJSRzR0bnN6S1pkNHJKSTNrdFNEZz09Cg==",
+      "published_at": "2026-12-15T07:46:37.919Z"
     },
     "darwin-x86_64": {
-      "url": "https://chatsrecall.com/releases/0.1.113/ChatsRecall.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjBETG9IeTNRU01hK0NrblByem00d3VlUWZnbFBXQU0wUUdGRFlnOW1PZjVwZXBNTjRYUHFOQ1NDRE41d3BpNUZ3Rm9pd3pST1lncUgxc0hsQlNQa3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzExOTU2CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpNVXZuQnNWRitaMmVWOG1ydkZYWnAyUlBidE9PM2w3TEFUUUE5YUw3NmdMMjRtelRGZUh4NmExazVXYUZJOFcrT0EwUE1DeEFDOHIwdVRPSFJXU0RDUT09Cg==",
-      "published_at": "2026-12-15T05:19:16.507Z"
+      "url": "https://chatsrecall.com/releases/0.1.114/ChatsRecall.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjlkMXhvRUJYa2pLNk93YkdqY0poRXcwU3dDZ2puYVA4SFBUS2V6STQ0WjU0eTkyVTR0UmpCbWtNZVRHT3Y0YlNscC9mSndYVGJuM2EvN3NYWGJMNEE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzIwNzk3CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpHazhmb3JKQ3RGOGlaU3IveEZLTlFDZFRWeWlsSitma3BiZ053Tk1sNTA0L0ZZKzlEb1FMaTBLZWRUOWY4QVcreUJSRzR0bnN6S1pkNHJKSTNrdFNEZz09Cg==",
+      "published_at": "2026-12-15T07:46:37.919Z"
     }
   }
 }
