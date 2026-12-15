@@ -1,22 +1,22 @@
 {
-  "version": "0.1.112",
-  "notes": "A bigger update: a new safety net for removed conversations, and a round of fixes.\n\n## Highlights\n\n- :sparkles: **Removed conversations wait 30 days in a Trash** Whatever removes a conversation, it goes to a Trash in Settings and can be restored exactly as it was for 30 days.\n- :search: **Search results show much sooner** The list appears before the slower checks finish, up to 20 times faster, and repeated automated runs of one prompt fold into one card.\n- :sync: **\"Signed out\" only when it is true** A source is called signed out only when the browser that holds its sign-in says so, and a site that hits its rate limit is shown as paused, not failed.\n\n> Troubleshoot, Sync page, sidebar, Gemini, Mac\n\n## Added\n\n- A Trash in Settings > Sources in detail: each removed conversation with why it is there and when it goes for good, Restore, and Empty Trash.\n\n## Improved\n\n- The Sync page shows its history at once, and the window no longer stalls during a sync.\n- After start-up, the first sync waits for your browsers to reconnect, and a browser that connects during a sync joins it.\n- The Troubleshoot window closes with its X, Escape or a click outside, and its buttons stay on screen. Email to ChatsRecall opens a new email in your email program with the report and a picture attached.\n- A prompt sent in Gemini or Google AI Mode moves that conversation to the top of the list.\n\n## Fixed\n\n- Gemini could save a prompt under the wrong conversation.\n- The sidebar rows now add up to All Sources: Manual Import, Copilot and hidden sources sit under Other, and the Usage chart counts every source.\n- A rename waiting to reach a source could stay pending forever after an unrelated error, or be undone by a browser signed in to a different account.\n- On a Mac, the support report no longer mentions Windows folders or proxy settings.\n",
-  "pub_date": "2026-12-15T03:33:20.420Z",
+  "version": "0.1.113",
+  "notes": "A small release: one fix to how you reach support.\n\n## Improved\n\n- Email report in Settings now starts an email already addressed to support@chatsrecall.com, so you no longer have to look the address up. If whoever set up ChatsRecall for you named their own address, it goes there instead.\n",
+  "pub_date": "2026-12-15T05:19:16.507Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://chatsrecall.com/releases/0.1.112/ChatsRecall_0.1.112_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1Vjd0RXBnZVpBNEpvWVZMK1JyemdYSFlsazlSMDRWaTdSTzJqSXNDYm0xRWsrT2FtU1pFZzE5OW1YOWsyY1d4YkNTMTYyQWd3T050YnJTcWdWbGEwSlFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzA1NTI5CWZpbGU6Q2hhdHNSZWNhbGxfMC4xLjExMl94NjQtc2V0dXAuZXhlCjFDTnE1eHEzTXZJWXlQL2ZyY1F2VGtGRjZjZjQ4azFjU2xLRzlORDM1MlpVUmF1NkJyNDdhcE9YdTlmWG5OWDllbExvWWdZQlZsdytaK0JpK3Q0dkRnPT0K",
-      "published_at": "2026-12-15T03:33:20.420Z"
+      "url": "https://chatsrecall.com/releases/0.1.113/ChatsRecall_0.1.113_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjVNbGVYclJMUnNMVXhrR1pyYjVDejZJdmRiYWdMbjV2RlhMUDJzR1dyN0lLNzhnYW8xbWw2SDFLQmxOaWlUcU05NjJlM1d5M1lqR2hWcTJubGFkWUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzExODg1CWZpbGU6Q2hhdHNSZWNhbGxfMC4xLjExM194NjQtc2V0dXAuZXhlCksvNndXcGpONksxb2dHWTJFWWJlUi9pcmYyU1FwK1YzbnZLdU90cVVzOS9KWGwzQjh4R0RpVEpPOVhla2Jndm9rcDA1WkJhQ095VW5ySVdkcmp0V0F3PT0K",
+      "published_at": "2026-12-15T05:19:16.507Z"
     },
     "darwin-aarch64": {
-      "url": "https://chatsrecall.com/releases/0.1.112/ChatsRecall.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjBaMm1MTkdITjlCQjRSSEdZWHg2TEpDa0xpd0dKdklKQTYzaFRneDhjTVFHQVliRXNyRm96Ukc0YXdEVWN1czhWbTNPZkFzTzhab1BiYmJQU3BJMUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzA1NTk5CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpLQXBjNlNhRVVTRXREbHMwQ0dwMkNpaCtLcGwzMGVuSjdmZGFjbEFqdjdhazdZL2xVcWU0NXdPeS9RQmpaOTF4cFQrUlorMEorUVFEQjRud3BtTkFCQT09Cg==",
-      "published_at": "2026-12-15T03:33:20.420Z"
+      "url": "https://chatsrecall.com/releases/0.1.113/ChatsRecall.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjBETG9IeTNRU01hK0NrblByem00d3VlUWZnbFBXQU0wUUdGRFlnOW1PZjVwZXBNTjRYUHFOQ1NDRE41d3BpNUZ3Rm9pd3pST1lncUgxc0hsQlNQa3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzExOTU2CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpNVXZuQnNWRitaMmVWOG1ydkZYWnAyUlBidE9PM2w3TEFUUUE5YUw3NmdMMjRtelRGZUh4NmExazVXYUZJOFcrT0EwUE1DeEFDOHIwdVRPSFJXU0RDUT09Cg==",
+      "published_at": "2026-12-15T05:19:16.507Z"
     },
     "darwin-x86_64": {
-      "url": "https://chatsrecall.com/releases/0.1.112/ChatsRecall.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjBaMm1MTkdITjlCQjRSSEdZWHg2TEpDa0xpd0dKdklKQTYzaFRneDhjTVFHQVliRXNyRm96Ukc0YXdEVWN1czhWbTNPZkFzTzhab1BiYmJQU3BJMUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzA1NTk5CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpLQXBjNlNhRVVTRXREbHMwQ0dwMkNpaCtLcGwzMGVuSjdmZGFjbEFqdjdhazdZL2xVcWU0NXdPeS9RQmpaOTF4cFQrUlorMEorUVFEQjRud3BtTkFCQT09Cg==",
-      "published_at": "2026-12-15T03:33:20.420Z"
+      "url": "https://chatsrecall.com/releases/0.1.113/ChatsRecall.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTM1o2NmVhYTQ1VjBETG9IeTNRU01hK0NrblByem00d3VlUWZnbFBXQU0wUUdGRFlnOW1PZjVwZXBNTjRYUHFOQ1NDRE41d3BpNUZ3Rm9pd3pST1lncUgxc0hsQlNQa3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzExOTU2CWZpbGU6Q2hhdHNSZWNhbGwuYXBwLnRhci5negpNVXZuQnNWRitaMmVWOG1ydkZYWnAyUlBidE9PM2w3TEFUUUE5YUw3NmdMMjRtelRGZUh4NmExazVXYUZJOFcrT0EwUE1DeEFDOHIwdVRPSFJXU0RDUT09Cg==",
+      "published_at": "2026-12-15T05:19:16.507Z"
     }
   }
 }

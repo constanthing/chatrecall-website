@@ -1,8 +1,13 @@
 {
   "releases": [
     {
+      "version": "0.1.113",
+      "pub_date": "2026-12-15T04:58:48.836Z",
+      "notes": "A small release: one fix to how you reach support.\n\n## Improved\n\n- Email report in Settings now starts an email already addressed to support@chatsrecall.com, so you no longer have to look the address up. If whoever set up ChatsRecall for you named their own address, it goes there instead."
+    },
+    {
       "version": "0.1.112",
-      "pub_date": "2026-12-15T03:14:51.415Z",
+      "pub_date": "2026-12-14T19:33:37-08:00",
       "notes": "A bigger update: a new safety net for removed conversations, and a round of fixes.\n\n## Highlights\n\n- :sparkles: **Removed conversations wait 30 days in a Trash** Whatever removes a conversation, it goes to a Trash in Settings and can be restored exactly as it was for 30 days.\n- :search: **Search results show much sooner** The list appears before the slower checks finish, up to 20 times faster, and repeated automated runs of one prompt fold into one card.\n- :sync: **\"Signed out\" only when it is true** A source is called signed out only when the browser that holds its sign-in says so, and a site that hits its rate limit is shown as paused, not failed.\n\n> Troubleshoot, Sync page, sidebar, Gemini, Mac\n\n## Added\n\n- A Trash in Settings > Sources in detail: each removed conversation with why it is there and when it goes for good, Restore, and Empty Trash.\n\n## Improved\n\n- The Sync page shows its history at once, and the window no longer stalls during a sync.\n- After start-up, the first sync waits for your browsers to reconnect, and a browser that connects during a sync joins it.\n- The Troubleshoot window closes with its X, Escape or a click outside, and its buttons stay on screen. Email to ChatsRecall opens a new email in your email program with the report and a picture attached.\n- A prompt sent in Gemini or Google AI Mode moves that conversation to the top of the list.\n\n## Fixed\n\n- Gemini could save a prompt under the wrong conversation.\n- The sidebar rows now add up to All Sources: Manual Import, Copilot and hidden sources sit under Other, and the Usage chart counts every source.\n- A rename waiting to reach a source could stay pending forever after an unrelated error, or be undone by a browser signed in to a different account.\n- On a Mac, the support report no longer mentions Windows folders or proxy settings."
     },
     {
