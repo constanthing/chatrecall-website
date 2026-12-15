@@ -55,7 +55,7 @@
         <!-- Privacy Header -->
         <header class="privacy-header">
             <h1 class="privacy-title">Privacy Policy</h1>
-            <p class="privacy-subtitle">Last updated December 14, 2026</p>
+            <p class="privacy-subtitle">Last updated December 15, 2026</p>
         </header>
 
         <!-- Privacy Content -->
@@ -189,11 +189,35 @@
                 <h3 class="privacy-subheading">Images in Conversations</h3>
                 <p>When you open a conversation that contains an image, or a list that shows an account's profile picture, the app loads that image from wherever it is hosted, as a web page would. That host sees the request and your IP address. No conversation text is sent with it.</p>
 
+                <h3 class="privacy-subheading">Crash and Usage Reports</h3>
+                <p>From version 0.1.114, to find and fix problems you never have to tell us about, the desktop app sends its developer anonymous crash reports and usage counts, at most a few times a day. Nothing is sent until you have seen the notice that says reports are on and pressed OK (or "See what is sent") on it.</p>
+                <p>A report holds only: the app version; your computer's system type (Windows, Mac or Linux, and its processor type); a random install number made up on your computer (not taken from your computer or from you, and deleted when you turn reports off); the date; how many times the app was started, searched and asked a question; whether each sync worked and how many conversations it read and saved, by source name such as "ChatGPT"; whether an update check or install failed and the general kind of failure; and, after a crash, the name of the program file and line where it happened and the names of the program's own functions that led there.</p>
+                <p>It never holds your conversations, titles, search words, questions, file or folder names, account names, email addresses, passwords, tokens or keys. Both the app and our server accept only the fields listed above and replace anything else. Your internet address is not stored with a report: it is used only to limit how many reports one address can send in a day, as a salted code that changes every day and is cleared out regularly. Reports are deleted after 90 days.</p>
+                <div class="privacy-table-wrapper">
+                    <table class="privacy-table">
+                        <thead>
+                            <tr>
+                                <th>Where it goes</th>
+                                <th>When</th>
+                                <th>How to turn it off</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>chatsrecall-courtesy-ai.chatsrecall.workers.dev</code> (our own server on Cloudflare), stored in a database used only for these reports</td>
+                                <td>In the background, at most once every 6 hours, only when something is waiting and only after you answered the notice</td>
+                                <td>Settings &gt; Help &amp; support &gt; Crash and usage reports &gt; Turn off (also on the notice itself). Turning off deletes anything waiting to be sent. Whoever sets ChatsRecall up for an organization can turn reports off before it first runs, with <code>"diagnostics": false</code> in <code>provision.json</code> or the system setting <code>CHATSRECALL_DIAGNOSTICS=off</code>; Settings then shows that they were turned off and cannot turn them back on</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>"See what is sent", in Settings and on the notice, shows exactly what the next report will contain.</p>
+
                 <h3 class="privacy-subheading">What We Never Do</h3>
                 <ul class="privacy-list">
                     <li>We do not sell, rent, or trade your data</li>
                     <li>We do not use your conversations for advertising, or to train any model of our own</li>
-                    <li>We run no analytics, telemetry, crash reporting, or tracking pixels</li>
+                    <li>We run no advertising analytics or tracking pixels. The only reports the app sends us are the anonymous crash and usage reports described above, which you can turn off</li>
                     <li>We operate no cloud storage for your conversations</li>
                 </ul>
             </section>
@@ -280,6 +304,9 @@
 
                 <h3 class="privacy-subheading">Keeping Everything Local</h3>
                 <p>If you connect no AI key of your own and never tick the box when you ask your archive a question, nothing about your conversations is sent to a model provider, and every other feature keeps working, including search. With a key connected, switch session cards off in Settings to keep anything from being sent without a click.</p>
+
+                <h3 class="privacy-subheading">Turning Off Crash and Usage Reports</h3>
+                <p>Settings &gt; Help &amp; support &gt; Crash and usage reports &gt; Turn off. Nothing more is recorded or sent, and anything waiting is deleted, together with the random install number.</p>
 
                 <h3 class="privacy-subheading">Limiting What Is Captured</h3>
                 <p>Turn individual sources off, decline or revoke site permissions in your browser, or simply do not connect an account. Capture only happens for sources that are on.</p>
