@@ -98,7 +98,7 @@
                 <p>For local coding-agent sessions, ChatsRecall reads session transcripts that other apps have already written to your own disk. If you switch on Littlebird, it also reads the copy of your account that the Littlebird desktop app keeps on your computer. It reads only those folders, and never changes them. If you use manual import, it reads the transcript file you pick, or the text you paste.</p>
 
                 <h3 class="privacy-subheading">Your Email Address, If You Give It</h3>
-                <p>The setup wizard asks for your email address once, and the step can be skipped. If you enter it, see "When Data Leaves Your Device" below for where it goes.</p>
+                <p>The setup wizard asks for your email address, and you can skip it. If you skip, one more card explains why we ask; "Continue without email" there is final, and setup does not ask again. You can add or change your address later in Settings, under Help &amp; support, or in the Troubleshoot window. If you give it, see "When Data Leaves Your Device" below for where it goes.</p>
 
                 <h3 class="privacy-subheading">What ChatsRecall Never Collects</h3>
                 <ul class="privacy-list">
@@ -178,7 +178,11 @@
                 <p>"Use on my phone" is optional and off until you press Turn on in Settings. When it is on, the app keeps an outgoing connection open to a relay server, so a phone, or Claude on the web, can reach your archive without your computer opening a port. Requests from the phone are answered by the app's local interface, and the answers travel back through the relay. Those answers can contain search results, conversation text and answers to questions, up to 8 MB each. The phone's access is limited to a fixed list of read-only tools plus asking your archive a question, which you can switch off there. Turning it off, or removing a phone, ends that access.</p>
 
                 <h3 class="privacy-subheading">Your Email Address, If You Entered It</h3>
-                <p>If you fill in the optional email step, the app posts it to our contact database, hosted on Supabase, so we can reach you about updates, fixes, or a reply to your feedback. Sent with it: your operating system and the app version. No identifier is attached, because the app has no analytics ID. It is sent once, and the step never asks again.</p>
+                <p>If you give your email address in setup, on the card after your first search, in Settings or in the Troubleshoot window, the app posts it to our contact database, hosted on Supabase, so we can reach you about updates, fixes, or a reply to your feedback. Sent with it: your operating system and the app version. No identifier is attached, because the app has no analytics ID. It is sent once; if it does not get through, the app tries again, at most once a day, until it does. If you change your address, the new one is sent too. The app cannot remove the old one: write to us and we will.</p>
+                <p>If you choose "Continue without email" or "No thanks", nothing is sent.</p>
+
+                <h3 class="privacy-subheading">When You Email Us A Trouble Report</h3>
+                <p>A trouble report opens as a new email in your own email program, and nothing is sent until you press Send. If you have not given us an address and have not said no to giving one, the email contains a line saying that we will reply to the address it comes from and use it to send you news of fixes and updates. If that line is still there when your email reaches us, we add your address to the contact database above. Delete the line before sending and we don't. If you said no in the app, the line is not there, and your address is used only to answer you.</p>
 
                 <h3 class="privacy-subheading">Update Checks</h3>
                 <p>The app checks <code>chatsrecall.com</code> for a new version automatically, when it starts and then every 30 minutes while it is open, and, when one exists, fetches the release notes. These are ordinary web requests, so our host sees the request and the IP address it came from, as with any website visit. No conversation data or identifier is included. Installers are cryptographically signed, and the app verifies the signature before installing.</p>
