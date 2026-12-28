@@ -55,7 +55,7 @@
         <!-- Privacy Header -->
         <header class="privacy-header">
             <h1 class="privacy-title">Privacy Policy</h1>
-            <p class="privacy-subtitle">Last updated December 15, 2026</p>
+            <p class="privacy-subtitle">Last updated December 28, 2026</p>
         </header>
 
         <!-- Privacy Content -->
@@ -70,7 +70,7 @@
                     <li><strong>The browser connector extension</strong>. This is a bridge, not a storage place. It lets the desktop app read the AI chat sites you are already signed in to, in your own browser. It keeps no conversation archive of its own.</li>
                 </ul>
                 <p>There is no ChatsRecall account, no cloud sync, and no ChatsRecall server that receives your conversations. We cannot see your data.</p>
-                <p>Earlier versions of ChatsRecall were a browser extension only, which stored conversations in the browser and sent anonymous usage analytics. That design is gone: the archive moved to the desktop app, and analytics were removed entirely. This policy describes the current product.</p>
+                <p>Earlier versions of ChatsRecall were a browser extension only, which stored conversations in the browser and sent anonymous usage analytics. That design is gone: the archive moved to the desktop app, and that extension's analytics were removed. The desktop app now sends its own anonymous crash and usage reports, which you can turn off. See "Crash and Usage Reports" below. This policy describes the current product.</p>
             </section>
 
             <!-- What Is Saved -->
@@ -105,7 +105,7 @@
                     <li>Passwords or the session cookies of any source. ChatsRecall works through a browser you are already signed in to. For ChatGPT, it uses the same short-lived access token the ChatGPT page itself uses to request your history, held in memory only and never stored</li>
                     <li>The contents of attached or generated files</li>
                     <li>Anything from sites that are not supported sources</li>
-                    <li>Usage analytics or telemetry of any kind, in the app, the extension, or on this website</li>
+                    <li>Usage analytics or telemetry of any kind from the extension or this website. The desktop app's only usage reporting is the anonymous crash and usage reports described below, which you can turn off</li>
                 </ul>
             </section>
 
@@ -170,7 +170,7 @@
 
                 <h3 class="privacy-subheading">The Courtesy AI</h3>
                 <p>So you can try asking your archive before you have an AI account, a new install with no AI key of its own signs up with our courtesy AI service, <code>chatsrecall-courtesy-ai.chatsrecall.workers.dev</code>, when it starts. The sign-up sends the app's name, its version, and your operating system, and the app gets back a token for this computer. The app also checks this computer's daily limit and end date there, at start-up and when the day's use runs out.</p>
-                <p>For up to 90 days, when you ask your archive a question after ticking its box, the question and excerpts go to this service, which passes them on to Google Gemini. It never keeps what you asked. It keeps the app's name, version and operating system from the sign-up and how much was used, and for two days a scrambled form of your network address, so no one can take all of a day's sign-ups. Session cards use it only if you turn that on in Settings. An install set up for you with a kit may instead come with a Google Gemini key, used the same way. Once your own key works, the courtesy AI is no longer used.</p>
+                <p>For up to 90 days, when you ask your archive a question after ticking its box, the question and excerpts go to this service, which passes them on to Google Gemini. It never keeps what you asked. It keeps a sign-up record: the app's name, version and operating system, the sign-up and end dates, and a scrambled form of your network address. That record, including the scrambled address, currently has no automatic deletion date. It also keeps counts of how much was used each day, by sign-up and by scrambled address, for 40 days, and a count of new sign-ups from each scrambled address for two days. The address is used so no one can take all of a day's sign-ups or allowance. Session cards use it only if you turn that on in Settings. An install set up for you with a kit may instead come with a Google Gemini key, used the same way. Once your own key works, the courtesy AI is no longer used.</p>
                 <h3 class="privacy-subheading">One-Time Search Model Download</h3>
                 <p>The first time the app starts its meaning-based search, it downloads a small search model, about 30 MB, from <code>huggingface.co</code>. Nothing from your archive is sent: it is an ordinary file download, checked against a fixed fingerprint before it is used, and the model then runs on your computer. Until it arrives, search uses keywords only.</p>
 
@@ -178,7 +178,7 @@
                 <p>"Use on my phone" is optional and off until you press Turn on in Settings. When it is on, the app keeps an outgoing connection open to a relay server, so a phone, or Claude on the web, can reach your archive without your computer opening a port. Requests from the phone are answered by the app's local interface, and the answers travel back through the relay. Those answers can contain search results, conversation text and answers to questions, up to 8 MB each. The phone's access is limited to a fixed list of read-only tools plus asking your archive a question, which you can switch off there. Turning it off, or removing a phone, ends that access.</p>
 
                 <h3 class="privacy-subheading">Your Email Address, If You Entered It</h3>
-                <p>If you fill in the optional email step, the app posts it to our contact database, hosted on Supabase, so we can reach you about updates, fixes, or a reply to your feedback. Sent with it: your operating system and the app version. No identifier is attached, because the app has no analytics ID. It is sent once, and the step never asks again.</p>
+                <p>If you fill in the optional email step, the app posts it to our contact database, hosted on Supabase, so we can reach you about updates, fixes, or a reply to your feedback. Sent with it: your operating system and the app version. No identifier is attached, so it is not linked to your crash and usage reports. It is sent once, and the step never asks again.</p>
 
                 <h3 class="privacy-subheading">Update Checks</h3>
                 <p>The app checks <code>chatsrecall.com</code> for a new version automatically, when it starts and then every 30 minutes while it is open, and, when one exists, fetches the release notes. These are ordinary web requests, so our host sees the request and the IP address it came from, as with any website visit. No conversation data or identifier is included. Installers are cryptographically signed, and the app verifies the signature before installing.</p>
@@ -355,7 +355,7 @@
             <!-- Summary -->
             <section class="privacy-section privacy-summary">
                 <h2 class="privacy-heading">Summary</h2>
-                <p><strong>Your conversations stay on your computer.</strong> ChatsRecall stores them in a database in your own user profile, has no account and no cloud, and collects no analytics of any kind. It reads AI chat sites through a browser you are already signed in to, and only for the sources you switch on. It changes something at a source, such as a title, a pin, or a deletion, only when you click to do it. The one way conversation text leaves your device is the optional AI features, which need an AI key (your own, or the courtesy AI) and send conversation text to OpenAI, Anthropic, or Google Gemini. Once a key is connected, session cards do this after every sync until you switch them off. Everything else, including search, is local.</p>
+                <p><strong>Your conversations stay on your computer.</strong> ChatsRecall stores them in a database in your own user profile, has no account and no cloud storage, and runs no advertising or tracking analytics. The desktop app does send anonymous crash and usage reports, which you can turn off. It reads AI chat sites through a browser you are already signed in to, and only for the sources you switch on. It changes something at a source, such as a title, a pin, or a deletion, only when you click to do it. The one way conversation text leaves your device is the optional AI features, which need an AI key (your own, or the courtesy AI) and send conversation text to OpenAI, Anthropic, or Google Gemini. Once a key is connected, session cards do this after every sync until you switch them off. Everything else, including search, is local.</p>
             </section>
 
         </div>
