@@ -69,8 +69,8 @@
                     <li><strong>The desktop app</strong> (Windows). This is where everything lives: your conversations, the search index, and all settings are stored in a database file on your own computer.</li>
                     <li><strong>The browser connector extension</strong>. This is a bridge, not a storage place. It lets the desktop app read the AI chat sites you are already signed in to, in your own browser. It keeps no conversation archive of its own.</li>
                 </ul>
-                <p>There is no ChatsRecall account and no cloud sync, and we keep no copy of your conversations. We agree not to look at your AI conversations. Conversation text passes through our servers only if you use the courtesy AI or "Use on my phone", described below. We do keep, and can see, the email address you give us and the app's anonymous crash and usage reports, which we use to make ChatsRecall more reliable. The courtesy AI and "Use on my phone" also keep their own sign-up and usage records.</p>
-                <p>Earlier versions of ChatsRecall were a browser extension only, which stored conversations in the browser and sent anonymous usage analytics. That design is gone: the archive moved to the desktop app, and that extension's analytics were removed. The desktop app now sends its own anonymous crash and usage reports, which you can turn off. See "Crash and Usage Reports" below. This policy describes the current product.</p>
+                <p>There is no ChatsRecall account and no cloud sync, and we keep no copy of your conversations. We agree not to look at your AI conversations. Conversation text passes through our servers only if you use the courtesy AI or "Use on my phone", described below. We do keep, and can see, the email address you give us and the app's crash and usage reports, which we use to make ChatsRecall more reliable. The courtesy AI and "Use on my phone" also keep their own sign-up and usage records.</p>
+                <p>Earlier versions of ChatsRecall were a browser extension only, which stored conversations in the browser and sent usage analytics. That design is gone: the archive moved to the desktop app, and that extension's analytics were removed. The desktop app now sends its own crash and usage reports, which you can turn off. See "Crash and Usage Reports" below. This policy describes the current product.</p>
             </section>
 
             <!-- What Is Saved -->
@@ -105,7 +105,7 @@
                     <li>Passwords or the session cookies of any source. ChatsRecall works through a browser you are already signed in to. For ChatGPT, it uses the same short-lived access token the ChatGPT page itself uses to request your history, held in memory only and never stored</li>
                     <li>The contents of attached or generated files</li>
                     <li>Anything from sites that are not supported sources</li>
-                    <li>Usage analytics or telemetry of any kind from the extension or this website. The desktop app's only usage reporting is the anonymous crash and usage reports described below, which you can turn off</li>
+                    <li>Usage analytics or telemetry of any kind from the extension or this website. The desktop app's only usage reporting is the crash and usage reports described below, which you can turn off</li>
                 </ul>
             </section>
 
@@ -178,7 +178,7 @@
                 <p>"Use on my phone" is optional and off until you press Turn on in Settings. When it is on, the app keeps an outgoing connection open to a relay server, so a phone, or Claude on the web, can reach your archive without your computer opening a port. Requests from the phone are answered by the app's local interface, and the answers travel back through the relay. Those answers can contain search results, conversation text and answers to questions, up to 8 MB each. The phone's access is limited to a fixed list of read-only tools plus asking your archive a question, which you can switch off there. Turning it off, or removing a phone, ends that access. The relay does not store your conversation text. It does keep your computer's name, the linked phones and apps, and a log of requests: when each was made, its type, result and size.</p>
 
                 <h3 class="privacy-subheading">Your Email Address, If You Entered It</h3>
-                <p>If you fill in the optional email step, the app posts it to our contact database, hosted on Supabase, so we can reach you about updates, fixes, or a reply to your feedback. Sent with it: your operating system and the app version. No identifier is attached, so it is not linked to your crash and usage reports. It is sent once, and the step never asks again.</p>
+                <p>If you fill in the optional email step, the app posts it to our contact database, hosted on Supabase, so we can reach you about updates, fixes, or a reply to your feedback. Sent with it: your operating system and the app version. We may connect it, and your purchase, with your crash and usage reports. It is sent once, and the step never asks again.</p>
 
                 <h3 class="privacy-subheading">Update Checks</h3>
                 <p>The app checks <code>chatsrecall.com</code> for a new version automatically, when it starts and then every 30 minutes while it is open, and, when one exists, fetches the release notes. These are ordinary web requests, so our host sees the request and the IP address it came from, as with any website visit. No conversation data or identifier is included. Installers are cryptographically signed, and the app verifies the signature before installing.</p>
@@ -190,9 +190,10 @@
                 <p>When you open a conversation that contains an image, or a list that shows an account's profile picture, the app loads that image from wherever it is hosted, as a web page would. That host sees the request and your IP address. No conversation text is sent with it.</p>
 
                 <h3 class="privacy-subheading">Crash and Usage Reports</h3>
-                <p>From version 0.1.114, to find and fix problems you never have to tell us about, the desktop app sends its developer anonymous crash reports and usage counts, at most a few times a day. Nothing is sent until you have seen the notice that says reports are on and pressed OK (or "See what is sent") on it.</p>
+                <p>From version 0.1.114, to find and fix problems you never have to tell us about, the desktop app sends its developer crash reports and usage counts, at most a few times a day. Nothing is sent until you have seen the notice that says reports are on and pressed OK (or "See what is sent") on it.</p>
                 <p>A report holds only: the app version; your computer's system type (Windows, Mac or Linux, and its processor type); a random install number made up on your computer (not taken from your computer or from you, and deleted when you turn reports off); the date; how many times the app was started, searched and asked a question; whether each sync worked and how many conversations it read and saved, by source name such as "ChatGPT"; whether an update check or install failed and the general kind of failure; and, after a crash, the name of the program file and line where it happened and the names of the program's own functions that led there.</p>
                 <p>It never holds your conversations, titles, search words, questions, file or folder names, account names, email addresses, passwords, tokens or keys. Both the app and our server accept only the fields listed above and replace anything else. Your internet address is not stored with a report: it is used only to limit how many reports one address can send in a day, as a salted code that changes every day and is cleared out regularly. Reports are deleted after 90 days.</p>
+                <p>A report itself holds no name or email address, but we may connect reports, by their install number, with your purchase or the email address you give us, to support you and make ChatsRecall more reliable.</p>
                 <div class="privacy-table-wrapper">
                     <table class="privacy-table">
                         <thead>
@@ -217,7 +218,7 @@
                 <ul class="privacy-list">
                     <li>We do not sell, rent, or trade your data</li>
                     <li>We do not use your conversations for advertising, or to train any model of our own</li>
-                    <li>We run no advertising analytics or tracking pixels. The only reports the app sends us are the anonymous crash and usage reports described above, which you can turn off</li>
+                    <li>We run no advertising analytics or tracking pixels. The only reports the app sends us are the crash and usage reports described above, which you can turn off</li>
                     <li>We operate no cloud storage for your conversations</li>
                 </ul>
             </section>
@@ -355,7 +356,7 @@
             <!-- Summary -->
             <section class="privacy-section privacy-summary">
                 <h2 class="privacy-heading">Summary</h2>
-                <p><strong>Your conversations stay on your computer.</strong> ChatsRecall stores them in a database in your own user profile, has no account and no cloud storage, and runs no advertising or tracking analytics. The desktop app does send anonymous crash and usage reports, which you can turn off. It reads AI chat sites through a browser you are already signed in to, and only for the sources you switch on. It changes something at a source, such as a title, a pin, or a deletion, only when you click to do it. Conversation text leaves your device only through features you can leave off: "Use on my phone", which passes it through our relay to your phone or to Claude on the web, and the AI features, which need an AI key (your own, or the courtesy AI) and send conversation text to OpenAI, Anthropic, or Google Gemini. Once a key is connected, session cards do this after every sync until you switch them off. Everything else, including search, is local.</p>
+                <p><strong>Your conversations stay on your computer.</strong> ChatsRecall stores them in a database in your own user profile, has no account and no cloud storage, and runs no advertising or tracking analytics. The desktop app does send crash and usage reports, which we may connect with your purchase or email address, and which you can turn off. It reads AI chat sites through a browser you are already signed in to, and only for the sources you switch on. It changes something at a source, such as a title, a pin, or a deletion, only when you click to do it. Conversation text leaves your device only through features you can leave off: "Use on my phone", which passes it through our relay to your phone or to Claude on the web, and the AI features, which need an AI key (your own, or the courtesy AI) and send conversation text to OpenAI, Anthropic, or Google Gemini. Once a key is connected, session cards do this after every sync until you switch them off. Everything else, including search, is local.</p>
             </section>
 
         </div>
