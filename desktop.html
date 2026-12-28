@@ -83,7 +83,7 @@
         <!-- The version line names the newest release card below (the release
              writes it at the top of the list); the script below refreshes it
              from that card, so it never needs editing by hand. -->
-        <p class="meta dl-version-line">Version <span id="desktop-version">0.1.103</span> · <span id="desktop-release-date">November 19, 2026</span> · <a class="inline" href="#release-notes">What's new</a></p>
+        <p class="meta dl-version-line"><span id="desktop-version-part" hidden>Version <span id="desktop-version"></span> · <span id="desktop-release-date"></span> · </span><a class="inline" href="#release-notes">What's new</a></p>
 
         <section class="block folds" aria-label="Installer warnings and older versions">
             <div class="qlist">
@@ -3510,7 +3510,10 @@
             if (version) {
                 document.getElementById('desktop-version').textContent = version;
                 const date = newest.querySelector('.update-date')?.textContent.trim();
-                if (date) document.getElementById('desktop-release-date').textContent = date;
+                if (date) {
+                    document.getElementById('desktop-release-date').textContent = date;
+                    document.getElementById('desktop-version-part').hidden = false;
+                }
             }
             const shown = version || document.getElementById('desktop-version').textContent.trim();
             for (const [linkId, chipId] of [['mac-download-link', 'mac-version'], ['windows-download-link', 'windows-version']]) {
