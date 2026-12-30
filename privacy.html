@@ -55,7 +55,7 @@
         <!-- Privacy Header -->
         <header class="privacy-header">
             <h1 class="privacy-title">Privacy Policy</h1>
-            <p class="privacy-subtitle">Last updated December 15, 2026</p>
+            <p class="privacy-subtitle">Last updated December 30, 2026</p>
         </header>
 
         <!-- Privacy Content -->
@@ -66,11 +66,11 @@
                 <h2 class="privacy-heading">Overview</h2>
                 <p>ChatsRecall saves your AI chat history so you can search, read, and organize it in one place. It has two parts, and this policy covers both:</p>
                 <ul class="privacy-list">
-                    <li><strong>The desktop app</strong> (Windows). This is where everything lives: your conversations, the search index, and all settings are stored in a database file on your own computer.</li>
+                    <li><strong>The desktop app</strong> (Windows and Mac). This is where everything lives: your conversations, the search index, and all settings are stored in a database file on your own computer.</li>
                     <li><strong>The browser connector extension</strong>. This is a bridge, not a storage place. It lets the desktop app read the AI chat sites you are already signed in to, in your own browser. It keeps no conversation archive of its own.</li>
                 </ul>
                 <p>There is no ChatsRecall account, no cloud sync, and no ChatsRecall server that receives your conversations. We cannot see your data.</p>
-                <p>Earlier versions of ChatsRecall were a browser extension only, which stored conversations in the browser and sent anonymous usage analytics. That design is gone: the archive moved to the desktop app, and analytics were removed entirely. This policy describes the current product.</p>
+                <p>Earlier versions of ChatsRecall were a browser extension only, which stored conversations in the browser and sent usage analytics. That design is gone: the archive moved to the desktop app, and that extension's analytics were removed. The desktop app now sends its own crash and usage reports, which you can turn off. See "Crash and Usage Reports" below. This policy describes the current product.</p>
             </section>
 
             <!-- What Is Saved -->
@@ -105,7 +105,7 @@
                     <li>Passwords or the session cookies of any source. ChatsRecall works through a browser you are already signed in to. For ChatGPT, it uses the same short-lived access token the ChatGPT page itself uses to request your history, held in memory only and never stored</li>
                     <li>The contents of attached or generated files</li>
                     <li>Anything from sites that are not supported sources</li>
-                    <li>Usage analytics or telemetry of any kind, in the app, the extension, or on this website</li>
+                    <li>Usage analytics or telemetry of any kind from the extension or this website. The desktop app's only usage reporting is the crash and usage reports described below, which you can turn off</li>
                 </ul>
             </section>
 
@@ -296,8 +296,8 @@
 
                 <h3 class="privacy-subheading">Deleting Your Data</h3>
                 <ol class="privacy-list privacy-list-ordered">
-                    <li><strong>Delete one conversation</strong> in the app. Where the source allows it, you can delete it there in the same step; the confirmation always says which will happen</li>
-                    <li><strong>Delete everything</strong> by removing the app's database file from its data folder, or by uninstalling the desktop app</li>
+                    <li><strong>Delete one conversation</strong> in the app. Where the source allows it, you can delete it there in the same step; the confirmation always says which will happen. The copy in ChatsRecall then waits in the app's Trash for 30 days, unless you empty the Trash sooner</li>
+                    <li><strong>Delete everything</strong> by removing the app's database file from its data folder. Uninstalling keeps that file unless, on Windows, you tick "Delete the application data" while uninstalling</li>
                     <li><strong>Remove the extension</strong> in your browser. Nothing of your archive lives there, so nothing is lost by doing so</li>
                     <li><strong>Ask us to delete your email address</strong> from our contact database by writing to the address below</li>
                 </ol>
@@ -355,7 +355,7 @@
             <!-- Summary -->
             <section class="privacy-section privacy-summary">
                 <h2 class="privacy-heading">Summary</h2>
-                <p><strong>Your conversations stay on your computer.</strong> ChatsRecall stores them in a database in your own user profile, has no account and no cloud, and collects no analytics of any kind. It reads AI chat sites through a browser you are already signed in to, and only for the sources you switch on. It changes something at a source, such as a title, a pin, or a deletion, only when you click to do it. The one way conversation text leaves your device is the optional AI features, which need an AI key (your own, or the courtesy AI) and send conversation text to OpenAI, Anthropic, or Google Gemini. Once a key is connected, session cards do this after every sync until you switch them off. Everything else, including search, is local.</p>
+                <p><strong>Your conversations stay on your computer.</strong> ChatsRecall stores them in a database in your own user profile, has no account and no cloud, and runs no advertising or tracking analytics. The desktop app does send anonymous crash and usage reports, which you can turn off. It reads AI chat sites through a browser you are already signed in to, and only for the sources you switch on. It changes something at a source, such as a title, a pin, or a deletion, only when you click to do it. The one way conversation text leaves your device is the optional AI features, which need an AI key (your own, or the courtesy AI) and send conversation text to OpenAI, Anthropic, or Google Gemini. Once a key is connected, session cards do this after every sync until you switch them off. Everything else, including search, is local.</p>
             </section>
 
         </div>
