@@ -102,7 +102,7 @@
                     <li>
                         <div class="help-step-title">Connect your browser</div>
                         <!-- The inline icon chips on this page copy glyphs from the desktop app's icon set (src/shared/dom.ts); keep them in sync. -->
-                        <div class="help-step-desc">When the app first opens, it helps you add the ChatsRecall extension to Chrome or Edge (on a Mac, use Chrome). The link is also on the app's Extensions <span class="help-nowrap">page&nbsp;<span class="help-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 3H5a2 2 0 0 0-2 2v3.5a2.5 2.5 0 1 1 0 5V19a2 2 0 0 0 2 2h5.5a2.5 2.5 0 1 1 5 0H19a2 2 0 0 0 2-2v-5.5a2.5 2.5 0 1 1 0-5V5a2 2 0 0 0-2-2h-3.5a2.5 2.5 0 1 1-5 0h-2Z"/></svg></span>.</span> It connects to the desktop app automatically, and the sidebar shows how many browsers are attached.</div>
+                        <div class="help-step-desc">When the app first opens, it helps you add the <a href="https://chromewebstore.google.com/detail/elgdkhpcnfjnhjgngjkbemghacjjiege">ChatsRecall Browser Connector</a> from the Chrome Web Store to Chrome or Edge (on a Mac, use Chrome). The link is also on the app's Extensions <span class="help-nowrap">page&nbsp;<span class="help-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 3H5a2 2 0 0 0-2 2v3.5a2.5 2.5 0 1 1 0 5V19a2 2 0 0 0 2 2h5.5a2.5 2.5 0 1 1 5 0H19a2 2 0 0 0 2-2v-5.5a2.5 2.5 0 1 1 0-5V5a2 2 0 0 0-2-2h-3.5a2.5 2.5 0 1 1-5 0h-2Z"/></svg></span>.</span> It connects to the desktop app automatically, and the sidebar shows how many browsers are attached.</div>
                     </li>
                     <li>
                         <div class="help-step-title">Pick the AI you use most</div>
@@ -149,7 +149,7 @@
                     <details class="help-item">
                         <summary>Do I need to share my passwords?<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
-                            <p>Never. ChatsRecall does not ask for or store the password to any source. It reads conversations through the browser where you are already signed in. If a source shows a signed-out note in the sync history, sign in to that site in the connected browser and run the sync again.</p>
+                            <p>Never. ChatsRecall does not ask for or store the password to any source. It reads conversations through the browser where you are already signed in. If the Sync page says you are signed out of a source everywhere, press its button, such as "Open ChatGPT in Chrome", sign in on the site, and run the sync again.</p>
                         </div>
                     </details>
                 </div>
@@ -163,6 +163,7 @@
                         <summary>A minimized browser window appeared on its own<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
                             <p>That is a sync run at work. Each run opens one minimized window per connected browser, visits your sources one after another in a single tab, and closes the window when the run finishes. You can keep using your other windows normally the whole time.</p>
+                            <p>In Chrome on Windows, that window is also closed if ChatsRecall quits or crashes during a sync. Versions before 0.1.117 could leave some behind. If you still see old minimized sync windows, close them once.</p>
                         </div>
                     </details>
                     <details class="help-item">
@@ -175,7 +176,7 @@
                         <summary>Sync is not running on its own<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
                             <p>Scheduled sync only runs while a connected browser is open. ChatsRecall never launches a browser by itself; a scheduled run simply waits until the browser is open again.</p>
-                            <p>Also check that the source is switched on on the Sync page. Meta AI, Read AI, Fireflies, Zoom, and Littlebird ship switched off until you opt in.</p>
+                            <p>Also check that the source is switched on on the Sync page. Meta AI, Monica, Read AI, Fireflies, Zoom, and Littlebird ship switched off until you opt in.</p>
                         </div>
                     </details>
                     <details class="help-item">
@@ -188,13 +189,20 @@
                     <details class="help-item">
                         <summary>How far back does syncing reach?<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
-                            <p>Automatic syncing fills in content for roughly the last 18 months. Older conversations still get their entry in the library. To pull in their full content as well, run a Full Refresh from the Sync page.</p>
+                            <p>All the way. Every conversation gets its entry in the library first, and its content is filled in over the following syncs, newest first. With a large history the oldest ones can take several days.</p>
                         </div>
                     </details>
                     <details class="help-item">
                         <summary>I deleted a conversation on the source site. What happens in ChatsRecall?<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
-                            <p>Deletions carry over: the next sync notices the conversation is gone on the source side and removes it from the library as well.</p>
+                            <p>In most cases it stays in your library. A sync never removes a saved conversation just because it no longer finds it at the source.</p>
+                            <p>Three cases do remove it from the library. Each moves it to the Trash, where you can restore it for 30 days:</p>
+                            <ul>
+                                <li>You delete the conversation on the AI's own site in a browser connected to ChatsRecall, and ChatsRecall sees it happen.</li>
+                                <li>You open a ChatGPT or Claude conversation that was already deleted there, signed in to the account it belonged to.</li>
+                                <li>You delete a ChatGPT project, which deletes the chats inside it as well.</li>
+                            </ul>
+                            <p>The Trash is in Settings, under Sources in detail. To keep a conversation, restore it before its 30 days are up.</p>
                         </div>
                     </details>
                 </div>
@@ -207,8 +215,8 @@
                     <details class="help-item" open>
                         <summary>Which sources are supported?<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
-                            <p>Fourteen today: ChatGPT, Claude, Claude Code, Claude Cowork, Gemini, Google AI Mode, Perplexity, Grok, Wave, Meta AI, Read AI, Fireflies, Zoom, and Littlebird. All of them sync; most also capture live as you chat.</p>
-                            <p>Meta AI, Read AI, Fireflies, Zoom, and Littlebird ship switched off. Turn them on from the Sync page when you want them. Zoom brings in AI Companion meeting summaries from the zoom.us account signed in to your browser. Littlebird is read from the Littlebird desktop app on this computer. Read AI needs extension version 0.1.5 or newer.</p>
+                            <p>Fifteen today: ChatGPT, Claude, Claude Code, Claude Cowork, Gemini, Google AI Mode, Perplexity, Grok, Wave, Meta AI, Monica, Read AI, Fireflies, Zoom, and Littlebird. All of them sync; most also capture live as you chat.</p>
+                            <p>Meta AI, Monica, Read AI, Fireflies, Zoom, and Littlebird ship switched off. Turn them on from the Sync page when you want them. Zoom brings in AI Companion meeting summaries from the zoom.us account signed in to your browser. Littlebird is read from the Littlebird desktop app on this computer. Read AI needs extension version 0.1.5 or newer.</p>
                             <p>Copilot is paused for now. Copilot chats you already saved stay in your library.</p>
                         </div>
                     </details>
@@ -231,9 +239,9 @@
                         </div>
                     </details>
                     <details class="help-item">
-                        <summary>Google AI Mode does not work in Chrome<i class="bi bi-chevron-down"></i></summary>
+                        <summary>Which browser does Google AI Mode need?<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
-                            <p>That is by design. Google AI Mode is captured through a non-Chrome browser, such as Edge, with extension version 0.1.3 or newer. This applies to syncing, opening saved searches, and New Chat.</p>
+                            <p>Any connected browser, Chrome included, with extension version 0.1.3 or newer.</p>
                         </div>
                     </details>
                     <details class="help-item">
@@ -285,8 +293,15 @@
                     <details class="help-item">
                         <summary>Does anything ever leave my device?<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
-                            <p>Your archive stays on your computer, and the app runs no analytics or telemetry. A few things do go out: update checks against chatsrecall.com, your email address if you entered it during setup, a sign-up with our courtesy AI service if you have no AI key of your own, calls to meeting tools you connect yourself, and images inside a conversation you open, which load from where they are hosted. The <a href="privacy.html">Privacy page</a> lists every case.</p>
-                            <p>Conversation content leaves only through the optional AI features. Agentic Search runs on your own OpenAI or Google Gemini key, or on the courtesy AI (Google Gemini), and sends excerpts only after you tick its box. With your own OpenAI or Anthropic key, session cards are on by default: after each sync they send the text of changed conversations to the model provider to write a short summary for each card. Switch them off in Settings to stop that. Indexing notable moments and summarizing a chat to continue it elsewhere send text only when you start them.</p>
+                            <p>Your archive stays on your computer. A few things do go out: crash and usage reports (from version 0.1.114, only after you press OK on the notice about them, and you can turn them off in Settings, under Help &amp; support; we may connect reports from version 0.1.117 or later with your purchase or email address, and reports from earlier versions stay unconnected), update checks against chatsrecall.com, your email address if you gave it to us, a sign-up with our courtesy AI service if you have no AI key of your own, calls to meeting tools you connect yourself, and images inside a conversation you open, which load from where they are hosted. The <a href="privacy.html">Privacy page</a> lists every case.</p>
+                            <p>Conversation content leaves only through the optional AI features. Agentic Search runs on your own OpenAI or Google Gemini key, or on the courtesy AI (Google Gemini), and sends excerpts only after you tick its box. Common kinds of API keys and access tokens are removed from those excerpts first. Your question is sent as you typed it, and passwords in plain words are not recognised. With your own OpenAI or Anthropic key, session cards are on by default: after each sync they send the text of changed conversations to the model provider to write a short summary for each card. Switch them off in Settings to stop that. Indexing notable moments and summarizing a chat to continue it elsewhere send text only when you start them.</p>
+                        </div>
+                    </details>
+
+                    <details class="help-item">
+                        <summary>How do I add or change my email address?<i class="bi bi-chevron-down"></i></summary>
+                        <div class="help-item-body">
+                            <p>In Settings, under Help &amp; support. It is optional: we use it to tell you about updates and fixes, and to answer your feedback. If you change it, the old address stays with us until you <a href="mailto:support@chatsrecall.com">ask us to delete it</a>.</p>
                         </div>
                     </details>
                 </div>
@@ -311,7 +326,7 @@
                     <details class="help-item">
                         <summary>Windows warned me about the installer<i class="bi bi-chevron-down"></i></summary>
                         <div class="help-item-body">
-                            <p>During the beta, a fresh installer can be new to Microsoft SmartScreen, so Windows may show "Windows protected your PC". First make sure your download came from this site's <a href="desktop.html">Download page</a>. Then choose "More info", followed by "Run anyway".</p>
+                            <p>The installer is signed, but a new version can still be unfamiliar to Microsoft SmartScreen, so Windows may show "Windows protected your PC". First make sure your download came from this site's <a href="desktop.html">Download page</a>. Then choose "More info", check that the publisher is John Reese, and press "Run anyway".</p>
                         </div>
                     </details>
                 </div>
