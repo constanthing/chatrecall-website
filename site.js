@@ -38,16 +38,21 @@ function nameDownloadButtons() {
   }
 }
 
-// The version line follows latest.json, which every release updates; the number in the page is the fallback.
+// The version line follows latest.json, which every release updates. The page
+// carries no number of its own, so it can never show an old one: the version
+// stays hidden until latest.json answers.
 function showCurrentVersion() {
   const slot = document.getElementById('home-version');
   if (!slot || !window.fetch) return;
   fetch('latest.json', { cache: 'no-cache' })
     .then((response) => (response.ok ? response.json() : null))
     .then((latest) => {
-      if (latest && /^\d+\.\d+\.\d+$/.test(latest.version)) slot.textContent = latest.version;
+      if (latest && /^\d+\.\d+\.\d+$/.test(latest.version)) {
+        slot.textContent = latest.version;
+        document.getElementById('home-version-part').hidden = false;
+      }
     })
-    .catch(() => { /* keep the number already in the page */ });
+    .catch(() => { /* leave the version hidden */ });
 }
 
 document.addEventListener('DOMContentLoaded', () => {

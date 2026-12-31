@@ -51,7 +51,7 @@
 
 <main class="wrap page">
         <h1>Download ChatsRecall</h1>
-        <p class="lede">On first launch, the app walks you through connecting the browser extension, so new conversations are saved as you chat.</p>
+        <p class="lede">On first launch, the app walks you through connecting the <a class="inline" href="https://chromewebstore.google.com/detail/elgdkhpcnfjnhjgngjkbemghacjjiege">browser extension from the Chrome Web Store</a>, so new conversations are saved as you chat.</p>
 
         <!-- The downloads, one row per computer (docs#540). The visitor's own
              computer comes first: Mac first here and for anyone who is not on
@@ -83,14 +83,14 @@
         <!-- The version line names the newest release card below (the release
              writes it at the top of the list); the script below refreshes it
              from that card, so it never needs editing by hand. -->
-        <p class="meta dl-version-line">Version <span id="desktop-version">0.1.103</span> · <span id="desktop-release-date">November 19, 2026</span> · <a class="inline" href="#release-notes">What's new</a></p>
+        <p class="meta dl-version-line"><span id="desktop-version-part" hidden>Version <span id="desktop-version"></span> · <span id="desktop-release-date"></span> · </span><a class="inline" href="#release-notes">What's new</a></p>
 
         <section class="block folds" aria-label="Installer warnings and older versions">
             <div class="qlist">
             <details class="q dl-q" id="windows-smartscreen">
                 <summary>Windows warned me about the installer</summary>
                 <div class="a">
-                    <p>During the beta, a fresh installer can be new to Microsoft SmartScreen, so Windows may show &ldquo;Windows protected your PC&rdquo;. First make sure your download came from this page. Then choose <strong>More info</strong>, followed by <strong>Run anyway</strong>.</p>
+                    <p>The installer is signed, but a new version can still be unfamiliar to Microsoft SmartScreen, so Windows may show &ldquo;Windows protected your PC&rdquo;. First make sure your download came from this page. Then choose <strong>More info</strong>, check that the publisher is <strong>John Reese</strong>, and press <strong>Run anyway</strong>.</p>
                 </div>
             </details>
             <details class="q dl-q" id="mac-old-version-note">
@@ -3510,7 +3510,10 @@
             if (version) {
                 document.getElementById('desktop-version').textContent = version;
                 const date = newest.querySelector('.update-date')?.textContent.trim();
-                if (date) document.getElementById('desktop-release-date').textContent = date;
+                if (date) {
+                    document.getElementById('desktop-release-date').textContent = date;
+                    document.getElementById('desktop-version-part').hidden = false;
+                }
             }
             const shown = version || document.getElementById('desktop-version').textContent.trim();
             for (const [linkId, chipId] of [['mac-download-link', 'mac-version'], ['windows-download-link', 'windows-version']]) {
