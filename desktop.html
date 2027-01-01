@@ -69,7 +69,7 @@
                     <h2 class="dl-row-title">Mac <span id="mac-version" class="dl-version" hidden></span></h2>
                     <span class="dl-row-meta">Apple-chip and Intel Macs · .dmg</span>
                 </div>
-                <a id="mac-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.115/ChatsRecall_0.1.115_universal.dmg" class="btn" aria-label="Download for Mac">Download</a>
+                <a id="mac-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.117/ChatsRecall_0.1.117_universal.dmg" class="btn" aria-label="Download for Mac">Download</a>
             </section>
             <section class="dl-row" id="windows-download" data-os="windows" aria-label="Download ChatsRecall for Windows">
                 <svg class="dl-os" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
@@ -77,7 +77,7 @@
                     <h2 class="dl-row-title">Windows <span id="windows-version" class="dl-version" hidden></span></h2>
                     <span class="dl-row-meta">64-bit PCs · installer</span>
                 </div>
-                <a id="windows-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.115/ChatsRecall_0.1.115_x64-setup.exe" class="btn secondary" aria-label="Download for Windows">Download</a>
+                <a id="windows-download-link" href="https://github.com/constanthing/chatrecall-website/releases/download/desktop-v0.1.117/ChatsRecall_0.1.117_x64-setup.exe" class="btn secondary" aria-label="Download for Windows">Download</a>
             </section>
         </div>
         <!-- The version line names the newest release card below (the release
@@ -109,6 +109,97 @@
         <section class="block releases" id="release-notes" aria-label="Release notes">
             <h2 class="label">Release history</h2>
             <div class="updates-list">
+
+            <!-- Version 0.1.117 -->
+            <article class="update-card" data-version="0.1.117">
+                <div class="update-meta">
+                    <span class="update-version">0.1.117</span>
+                    <span class="update-date">December 31, 2026</span>
+                </div>
+                <div class="update-body">
+                    <p class="update-intro">A big fix release, mostly about saving every chat and meeting whole.</p>
+                    <ul class="update-highlights">
+                        <li class="update-highlight">
+                            <svg class="update-highlight-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/></svg>
+                            <div class="update-highlight-text">
+                                <p class="update-highlight-title">Saved chats stay whole</p>
+                                <p class="update-highlight-body">When an AI site sends an answer ChatsRecall can't read, or the computer stops in the middle of a save, the chat you already had is kept.</p>
+                            </div>
+                        </li>
+                        <li class="update-highlight">
+                            <svg class="update-highlight-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01"/><path d="M12 11.5h.01"/><path d="M15.5 11.5h.01"/></svg>
+                            <div class="update-highlight-text">
+                                <p class="update-highlight-title">ChatGPT voice chats keep their words</p>
+                                <p class="update-highlight-body">What you said and what ChatGPT answered are now saved. Voice chats already in your library are read again over the next syncs.</p>
+                            </div>
+                        </li>
+                        <li class="update-highlight">
+                            <svg class="update-highlight-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.25 3.75L17 8l-3.75 1.25L12 13l-1.25-3.75L7 8l3.75-1.25L12 3Z"/><path d="m18.5 14 .75 2.25L21.5 17l-2.25.75L18.5 20l-.75-2.25L15.5 17l2.25-.75L18.5 14Z"/><path d="m5 12 .75 2.25L8 15l-2.25.75L5 18l-.75-2.25L2 15l2.25-.75L5 12Z"/></svg>
+                            <div class="update-highlight-text">
+                                <p class="update-highlight-title">Ask starts right away</p>
+                                <p class="update-highlight-body">Ask opens on the question you just typed, and no longer waits for a search or a sync to finish.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="update-section">
+                        <h3 class="update-section-title added">
+                            <i class="bi bi-plus-circle"></i>
+                            Added
+                        </h3>
+                        <ul class="update-list">
+                            <li>Settings, under Help &amp; support, has a place to add or change your email address. Setup asks for it on its first screen, and you can skip it. These screens were tested on Windows, not on a Mac.</li>
+                            <li>The Sync page calls your browsers by name, such as Chrome, Comet or Edge. When you are signed out of an AI everywhere, a button opens its site in the right browser.</li>
+                            <li>ChatsRecall asks before it saves meetings from a Fireflies or Zoom account it has not seen before.</li>
+                            <li>ChatsRecall now also looks for new Fireflies meetings between syncs, after a meeting in your calendar ends or while Fireflies is open in your browser.</li>
+                        </ul>
+                    </div>
+                    <div class="update-section">
+                        <h3 class="update-section-title improved">
+                            <i class="bi bi-arrow-up-circle"></i>
+                            Improved
+                        </h3>
+                        <ul class="update-list">
+                            <li>Chats of every age now get their full text, not only those from the last 18 months. Newer chats still come first.</li>
+                            <li>A follow-up in an open Claude chat is saved as soon as the answer is finished.</li>
+                            <li>Ask removes common kinds of API keys and access tokens from what it finds before anything goes to the AI. Your question is sent as you typed it, and passwords in plain words are not recognised.</li>
+                            <li>Saving a chat no longer reads through the whole search index, and opening a chat no longer waits for a save.</li>
+                            <li>With &quot;People's words only&quot; on, a search you leave open no longer starts over each time a sync saves a chat.</li>
+                            <li>The regular check for new Claude Code chats reads only the files that changed. The first check after each start still reads them all.</li>
+                            <li>A source that is signed out or whose sync failed now shows the reason and a Troubleshoot button.</li>
+                            <li>The notice about crash and usage reports is clearer: they may be connected with your purchase or the email address you gave us. Nothing is sent until you answer the new notice.</li>
+                        </ul>
+                    </div>
+                    <div class="update-section">
+                        <h3 class="update-section-title fixed">
+                            <i class="bi bi-check-circle"></i>
+                            Fixed
+                        </h3>
+                        <ul class="update-list">
+                            <li>Gemini replies are saved only once they are finished, and replies that were saved cut off are completed. Older messages in long Gemini chats are fetched too.</li>
+                            <li>Fireflies meetings from before February 2025 are no longer left out.</li>
+                            <li>Messages you type while Claude Code is working, and text after a slash command, are now saved.</li>
+                            <li>Pins on Claude Code sessions match claude.ai again, in both directions.</li>
+                            <li>A saved ChatGPT or Claude chat is no longer removed when you open its link while signed in to another account.</li>
+                            <li>Incognito chats in Claude are no longer saved.</li>
+                            <li>If you rename a chat twice in a row, the newest name is the one that is sent.</li>
+                            <li>If Read AI refuses the meeting list, ChatsRecall asks once more before it gives up.</li>
+                            <li>On Windows with Chrome, sync windows no longer stay behind when ChatsRecall quits or crashes during a sync. If old sync windows are still minimized, close them once.</li>
+                            <li>Troubleshoot no longer calls a sync you stopped yourself a failure.</li>
+                            <li>Cards in the corner of the window no longer cover each other, and the buttons on the Help &amp; support page are no longer cut off.</li>
+                        </ul>
+                    </div>
+                    <div class="update-section">
+                        <h3 class="update-section-title removed">
+                            <i class="bi bi-dash-circle"></i>
+                            Removed
+                        </h3>
+                        <ul class="update-list">
+                            <li>&quot;Use on my phone&quot; is hidden, except on computers that already use it.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
 
             <!-- Version 0.1.115 -->
             <article class="update-card" data-version="0.1.115">
